@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badabing Wings Zone | Best Chicken Wings in Chicago</title>
+<meta name="description" content="Badabing Wings Zone — bone-in, boneless and cauliflower wings, loaded fries, sandwiches and cannoli on North Clark Street, Chicago. Order online for pickup or delivery.">
+<meta name="theme-color" content="#0e0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0e0a08; --ink:#17110d; --brown:#3a2216; --brown-2:#5b3621; --brown-3:#7a4a2c;
+  --orange:#ff6b1a; --orange-2:#ff8a3d; --cream:#fbf1e6; --muted:#b9a698; --line:rgba(255,255,255,.12);
+  --radius:18px; --display:'Anton',Impact,sans-serif; --marker:'Permanent Marker',cursive; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{font-family:var(--body);background:var(--black);color:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;background:var(--orange);color:#fff;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:1.05rem;padding:.85em 1.8em;border-radius:999px;text-decoration:none;transition:transform .15s,background .15s;border:2px solid var(--orange)}
+.btn:hover{background:var(--orange-2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
+.btn.ghost:hover{background:var(--cream);color:var(--black)}
+.btn.dark{background:var(--black);border-color:var(--black)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* announcement + header */
+.announce{background:var(--orange);color:#fff;text-align:center;font-weight:700;font-size:.9rem;padding:.55em 1em;letter-spacing:.02em}
+header.site{position:sticky;top:0;z-index:50;background:rgba(14,10,8,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.logo img{height:48px;width:auto}
+.logo .word{font-family:var(--display);font-size:1.9rem;letter-spacing:.03em;line-height:1;color:var(--cream)}
+.logo .word span{color:var(--orange)}
+.logo .sub{font-family:var(--marker);color:var(--orange);font-size:.85rem;display:block;margin-top:2px}
+nav.main{display:flex;gap:1.8rem;font-weight:700;text-transform:uppercase;font-size:.85rem;letter-spacing:.08em}
+nav.main a{text-decoration:none;opacity:.85}
+nav.main a:hover{opacity:1;color:var(--orange)}
+.head-actions{display:flex;gap:.7rem;align-items:center}
+.bag-btn{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.bag-btn:hover{border-color:var(--orange)}
+.bag-count{position:absolute;top:-4px;right:-4px;background:var(--orange);color:#fff;font-size:.72rem;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.head-actions .btn{padding:.6em 1.3em;font-size:.95rem}
+@media(max-width:820px){nav.main{display:none}.head-actions .btn{display:none}}
+
+/* hero carousel */
+.hero{position:relative;overflow:hidden;background:var(--brown);touch-action:pan-y}
+.hero-track{display:flex;transition:transform .75s cubic-bezier(.77,0,.18,1);will-change:transform}
+.hero.dragging .hero-track{transition:none}
+.slide{flex:0 0 100%;min-height:min(80vh,740px);position:relative;display:grid;overflow:hidden;user-select:none}
+.slide .texture{background:
+   radial-gradient(circle at 15% 20%,rgba(255,107,26,.35),transparent 40%),
+   radial-gradient(circle at 85% 80%,rgba(0,0,0,.55),transparent 45%),
+   repeating-linear-gradient(-35deg,rgba(255,255,255,.03) 0 2px,transparent 2px 14px),
+   linear-gradient(135deg,var(--brown) 0%,var(--brown-2) 55%,var(--ink) 100%)}
+.slide.bg-orange .texture{background:radial-gradient(circle at 80% 30%,rgba(255,255,255,.18),transparent 40%),repeating-linear-gradient(-35deg,rgba(0,0,0,.05) 0 2px,transparent 2px 14px),linear-gradient(135deg,#e85a0c 0%,var(--orange) 60%,var(--orange-2) 100%)}
+.slide.bg-black .texture{background:radial-gradient(circle at 75% 40%,rgba(255,107,26,.28),transparent 45%),repeating-linear-gradient(-35deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px),var(--ink)}
+.slide.bg-orange .eyebrow{color:var(--black)}
+.slide.bg-orange .btn{background:var(--black);border-color:var(--black)}
+.slide.bg-orange .pic img{border-color:var(--black)}
+.texture{position:absolute;inset:0;pointer-events:none;
+  background:
+   radial-gradient(circle at 15% 20%,rgba(255,107,26,.35),transparent 40%),
+   radial-gradient(circle at 85% 80%,rgba(0,0,0,.55),transparent 45%),
+   repeating-linear-gradient(-35deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px),
+   linear-gradient(135deg,var(--brown) 0%,var(--brown-2) 55%,var(--ink) 100%);}
+.slide .inner{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:3rem;padding:4.5rem 0 6rem}
+.eyebrow{font-family:var(--marker);color:var(--orange);font-size:1.35rem;margin-bottom:.6rem;transform:rotate(-2deg);display:inline-block}
+.slide h1,.slide h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.8rem,6.5vw,5.8rem);line-height:.95;letter-spacing:.01em;margin-bottom:1.2rem}
+.slide p{font-size:1.15rem;max-width:34em;color:#f6ebe0;margin-bottom:2rem}
+.slide .copy>*{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.slide.active .copy>*{opacity:1;transform:none}
+.slide.active .copy>*:nth-child(2){transition-delay:.12s}.slide.active .copy>*:nth-child(3){transition-delay:.22s}.slide.active .copy>*:nth-child(4){transition-delay:.32s}
+.slide .pic{position:relative;transform:scale(.85) rotate(-8deg);opacity:.4;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.slide.active .pic{transform:none;opacity:1}
+.slide .pic img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:10px solid var(--orange);box-shadow:0 30px 60px rgba(0,0,0,.5);pointer-events:none}
+.slide .pic::after{content:"";position:absolute;inset:-22px;border:3px dashed rgba(255,255,255,.25);border-radius:50%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid var(--line);font-size:1.6rem;line-height:1;display:grid;place-items:center;transition:background .15s}
+.hero-arrow:hover{background:var(--orange)}
+.hero-arrow.prev{left:18px}.hero-arrow.next{right:18px}
+.hero-ctrl{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);display:flex;gap:.9rem;align-items:center;z-index:3;background:rgba(0,0,0,.4);padding:.45rem .7rem;border-radius:999px;border:1px solid var(--line)}
+.hero-ctrl button.pp{width:36px;height:36px;border-radius:50%;font-size:.85rem;border:1px solid var(--line)}
+.hero-ctrl #prev,.hero-ctrl #next{font-size:1.4rem;line-height:1}
+.hero-ctrl button.pp:hover{background:var(--orange)}
+.dots{display:flex;gap:8px}
+.dots button{width:34px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;position:relative;padding:0}
+.dots button i{position:absolute;inset:0;background:var(--orange);transform:scaleX(0);transform-origin:left}
+.dots button.done i{transform:scaleX(1)}
+.dots button.on i{animation:fill var(--dur,6.5s) linear forwards}
+.hero.paused .dots button.on i{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.slide-count{font-family:var(--display);letter-spacing:.08em;font-size:.95rem;min-width:3.2em;text-align:center}
+@media(max-width:820px){.hero-ctrl{bottom:5.5rem}.slide .inner{grid-template-columns:1fr;text-align:center;padding:2.5rem 0 9rem}.slide p{margin-inline:auto}.slide .pic{max-width:270px;margin:0 auto;order:-1}.hero-arrow{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-track,.slide .pic,.slide .copy>*{transition:none}}
+
+/* notice strip */
+.ticker{background:var(--black);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:.9rem 0;animation:tick 30s linear infinite;font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;font-size:1.05rem}
+.ticker span{color:var(--orange);margin:0 1.2rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* promo blocks */
+.promo{position:relative;overflow:hidden}
+.promo.bg-brown{background:linear-gradient(135deg,var(--brown) 0%,var(--brown-2) 100%)}
+.promo.bg-orange{background:linear-gradient(135deg,#e85a0c 0%,var(--orange) 60%,var(--orange-2) 100%)}
+.promo.bg-black{background:var(--ink)}
+.promo .inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:5.5rem 0;position:relative}
+.promo:nth-of-type(even) .inner .txt{order:2}
+.promo h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.3rem,5vw,4.2rem);line-height:1;margin-bottom:1rem}
+.promo p{font-size:1.12rem;max-width:30em;margin-bottom:2rem;opacity:.92}
+.promo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;transform:rotate(-2.5deg);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.promo.bg-orange .btn{background:var(--black);border-color:var(--black)}
+.promo.bg-orange .btn:hover{background:var(--brown)}
+@media(max-width:820px){.promo .inner{grid-template-columns:1fr;gap:2rem;padding:3.5rem 0;text-align:center}.promo:nth-of-type(even) .inner .txt{order:0}.promo p{margin-inline:auto}}
+
+/* pickup band */
+.band{background:var(--orange);color:#fff;text-align:center;padding:4.5rem 0}
+.band .eyebrow{color:var(--black)}
+.band h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.6rem,7vw,6rem);line-height:1;margin-bottom:1.6rem}
+.band .btn{background:var(--black);border-color:var(--black)}
+
+/* MENU — open, airy layout */
+#menu{background:var(--ink);padding:5.5rem 0 6rem}
+.sec-head{text-align:center;margin-bottom:2.5rem}
+.sec-head h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.8rem,6vw,4.8rem);line-height:1}
+.sec-head p{color:var(--muted);margin-top:.6rem}
+.order-notice{display:inline-block;margin-top:1rem;background:rgba(255,107,26,.15);color:var(--orange-2);border:1px solid rgba(255,107,26,.4);padding:.4em 1em;border-radius:999px;font-weight:700;font-size:.88rem}
+.cat-bar{position:sticky;top:74px;z-index:20;background:rgba(23,17,13,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-bottom:3rem}
+.cat-bar .wrap{display:flex;gap:.5rem;overflow-x:auto;padding:.9rem 0;scrollbar-width:none}
+.cat-bar .wrap::-webkit-scrollbar{display:none}
+.cat-bar a{flex:none;text-decoration:none;font-weight:700;font-size:.88rem;padding:.55em 1.15em;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.15s}
+.cat-bar a:hover{color:var(--cream);border-color:var(--cream)}
+.cat-bar a.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.cat{margin-bottom:5rem}
+.cat-title{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap;margin-bottom:.4rem}
+.cat-title h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(2rem,4vw,3rem);line-height:1;letter-spacing:.01em}
+.cat-title .count{color:var(--muted);font-size:.9rem}
+.cat-note{color:var(--muted);margin-bottom:2rem;max-width:46em}
+.cat-rule{height:3px;width:64px;background:var(--orange);border-radius:2px;margin:.9rem 0 2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:3.2rem 2.4rem}
+.card{display:flex;flex-direction:column;cursor:pointer;text-align:left;width:100%}
+.card .ph{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:var(--brown);margin-bottom:1.2rem}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.05)}
+.ph .noimg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.5rem;background:
+  repeating-linear-gradient(-35deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px),linear-gradient(135deg,var(--brown) 0%,var(--brown-3) 100%)}
+.ph .noimg span{font-family:var(--display);text-transform:uppercase;font-size:1.7rem;line-height:1.05;color:rgba(251,241,230,.85)}
+.ph .noimg small{display:block;font-family:var(--marker);color:var(--orange);font-size:1rem;margin-top:.5rem;text-transform:none}
+.tag{position:absolute;top:14px;left:14px;background:var(--orange);color:#fff;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:.35em .8em;border-radius:999px}
+.tag.out{background:var(--black);color:var(--muted)}
+.card .name{font-weight:800;font-size:1.3rem;line-height:1.25;margin-bottom:.35rem}
+.card .desc{color:var(--muted);font-size:.97rem;margin-bottom:.9rem;min-height:1.2em}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.chips span{font-size:.78rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:.2em .7em;color:#d9c8ba}
+.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.3rem}
+.price{font-weight:800;font-size:1.1rem}
+.price small{font-weight:600;color:var(--muted);font-size:.8rem;margin-right:.25em}
+.add{font-weight:800;font-size:.88rem;text-transform:uppercase;letter-spacing:.06em;padding:.6em 1.2em;border-radius:999px;border:2px solid var(--orange);color:var(--orange);transition:.15s}
+.card:hover .add{background:var(--orange);color:#fff}
+.card.sold{cursor:default}.card.sold .ph img{filter:grayscale(.8) brightness(.6)}
+.card.sold .add{border-color:var(--line);color:var(--muted);background:none}
+
+/* about + location */
+.about{background:var(--brown);position:relative;overflow:hidden}
+.about .inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:6rem 0;position:relative}
+.about h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.4rem,5vw,4rem);line-height:1;margin-bottom:1.2rem}
+.about p{font-size:1.1rem;opacity:.92}
+.about img{border-radius:28px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.visit{padding:6rem 0;background:var(--black)}
+.visit .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.vcard{background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem}
+.vcard h3{font-family:var(--display);text-transform:uppercase;font-size:1.7rem;margin-bottom:1rem;color:var(--orange)}
+.vcard p,.vcard li{font-size:1.02rem}
+.vcard a{color:var(--cream)}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+.hours li.today{color:var(--orange);font-weight:700}
+.socials{display:flex;gap:.7rem;margin-top:1.2rem}
+.socials a{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.15s}
+.socials a:hover{background:var(--orange);border-color:var(--orange)}
+.socials svg{width:20px;height:20px;fill:currentColor}
+@media(max-width:900px){.about .inner,.visit .grid3{grid-template-columns:1fr}}
+
+footer{background:var(--ink);border-top:4px solid var(--orange);padding:4rem 0 2rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:3rem}
+footer h4{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1.15rem;margin-bottom:1rem}
+footer ul{list-style:none}
+footer li{margin-bottom:.55rem}
+footer li a{text-decoration:none;color:var(--muted)}
+footer li a:hover{color:var(--orange)}
+.legal{border-top:1px solid var(--line);padding-top:1.5rem;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}}
+
+/* modal + drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:90;left:50%;top:50%;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.22s;width:min(880px,94vw);max-height:92vh;overflow:auto;background:var(--ink);border-radius:24px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal .mimg{background:var(--brown);min-height:320px;position:relative}
+.modal .mimg img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.modal .mbody{padding:2.2rem;display:flex;flex-direction:column;gap:1.1rem}
+.modal h3{font-family:var(--display);text-transform:uppercase;font-size:2.3rem;line-height:1}
+.close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);font-size:1.3rem;z-index:2}
+.opt-label{font-weight:800;text-transform:uppercase;font-size:.8rem;letter-spacing:.1em;color:var(--muted)}
+.sizes{display:grid;gap:.5rem}
+.sizes label{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:.75rem 1rem;cursor:pointer;font-weight:600}
+.sizes input{accent-color:var(--orange);margin-right:.7rem}
+.sizes label:has(input:checked){border-color:var(--orange);background:rgba(255,107,26,.1)}
+select,input[type=text],input[type=tel],input[type=email],input[type=datetime-local],textarea{width:100%;background:var(--black);color:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:.75rem .9rem;font:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--orange)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.qty button{width:40px;height:40px;font-size:1.2rem}
+.qty span{min-width:2em;text-align:center;font-weight:800}
+.mfoot{display:flex;gap:1rem;align-items:center;margin-top:auto}
+.mfoot .btn{flex:1}
+@media(max-width:760px){.modal{grid-template-columns:1fr;top:auto;bottom:0;transform:translate(-50%,10%);border-radius:24px 24px 0 0}.modal.on{transform:translate(-50%,0)}.modal .mimg img{min-height:0;aspect-ratio:16/10}}
+
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--ink);z-index:95;transform:translateX(100%);transition:transform .28s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.5rem;border-bottom:1px solid var(--line)}
+.dhead h3{font-family:var(--display);text-transform:uppercase;font-size:1.8rem}
+.dbody{flex:1;overflow:auto;padding:1.2rem 1.5rem;display:flex;flex-direction:column;gap:1.2rem}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:start;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.line img,.line .thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--brown)}
+.line .ln{font-weight:700}
+.line .lm{color:var(--muted);font-size:.85rem}
+.line .qty button{width:30px;height:30px;font-size:1rem}
+.line .qty{margin-top:.4rem}
+.toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--black);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.toggle button{padding:.6rem;border-radius:999px;font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.06em;color:var(--muted)}
+.toggle button.on{background:var(--orange);color:#fff}
+.field{display:grid;gap:.4rem}
+.field label{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.totals{display:grid;gap:.35rem;font-size:.95rem}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{font-weight:800;font-size:1.15rem;border-top:1px solid var(--line);padding-top:.6rem;margin-top:.3rem}
+.dfoot{padding:1.2rem 1.5rem;border-top:1px solid var(--line);display:grid;gap:.7rem}
+.square-note{display:flex;gap:.5rem;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem}
+.empty{text-align:center;color:var(--muted);padding:3rem 0}
+.msg{border-radius:12px;padding:.8rem 1rem;font-size:.9rem}
+.msg.err{background:rgba(220,60,40,.15);border:1px solid rgba(220,60,40,.5)}
+.msg.ok{background:rgba(255,107,26,.15);border:1px solid rgba(255,107,26,.5)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--orange);color:#fff;font-weight:800;padding:.85rem 1.4rem;border-radius:999px;z-index:100;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{transform:translate(-50%,0)}
+.thanks{background:var(--orange);color:#fff;text-align:center;padding:1rem;font-weight:700}
+.mobile-order{display:none}
+@media(max-width:820px){.mobile-order{display:flex;position:fixed;bottom:14px;left:14px;right:14px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.5)}}
+</style>
+</head>
+<body>
+<div id="thanks" class="thanks" hidden>🔥 Thanks! Your payment went through and your order is in. We'll see you soon.</div>
+<div class="announce" id="announce"></div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" id="logo"></a>
+    <nav class="main">
+      <a href="#menu">Menu</a><a href="#about">About</a><a href="#visit">Location &amp; Hours</a>
+    </nav>
+    <div class="head-actions">
+      <button class="bag-btn" id="bagBtn" aria-label="Open your bag">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <a class="btn" href="#menu">Order Now</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" aria-roledescription="carousel"></section>
+  <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+  <div id="promos"></div>
+  <section class="band" id="band"></section>
+
+  <section id="menu">
+    <div class="wrap sec-head">
+      <h2>The Menu</h2>
+      <p>Tap any item to choose your size and add it to your bag.</p>
+      <div id="orderNotice"></div>
+    </div>
+    <div class="cat-bar"><div class="wrap" id="catBar"></div></div>
+    <div class="wrap" id="menuBody"></div>
+  </section>
+
+  <section class="about" id="about"><div class="texture"></div><div class="wrap inner" id="aboutInner"></div></section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="sec-head"><h2>Come Get Some</h2></div>
+      <div class="grid3">
+        <div class="vcard"><h3>Find Us</h3><div id="addr"></div></div>
+        <div class="vcard"><h3>Hours</h3><ul class="hours" id="hours"></ul></div>
+        <div class="vcard"><h3>Holler At Us</h3><div id="contact"></div><div class="socials" id="socials"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top" id="flogo"></a><p style="color:var(--muted);margin-top:1rem;max-width:22em" id="ftag"></p></div>
+      <div><h4>Eat</h4><ul><li><a href="#menu">Menu</a></li><li><a href="#menu" data-cat="wings">Wings</a></li><li><a href="#menu" data-cat="platters">Platters</a></li><li><a href="#menu" data-cat="lunch-special">Lunch Special</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li><a href="#visit">Location &amp; Hours</a></li><li><a href="#about">About Us</a></li><li><a id="fphone" href="#">Call Us</a></li></ul></div>
+      <div><h4>Follow</h4><ul id="fsocial"></ul></div>
+    </div>
+    <div class="legal"><span id="copy"></span><span>Secure online payments powered by Square</span></div>
+  </div>
+</footer>
+
+<a class="btn mobile-order" href="#menu">Order Now</a>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag">
+  <div class="dhead"><h3>Your Bag</h3><button class="close" style="position:static" id="closeDrawer" aria-label="Close">✕</button></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script id="default-content" type="application/json">{"settings":{"name":"Badabing Wings Zone","shortName":"BADABING","tagline":"Best chicken wings in town!","logo":"","announcement":"🔥 BEST CHICKEN WINGS IN TOWN! Order online for pickup or delivery.","orderNotice":"Only accepting scheduled orders","orderingEnabled":true,"scheduledOnly":true,"pickupEnabled":true,"deliveryEnabled":true,"deliveryFee":4.99,"deliveryNote":"Delivery address is collected on the secure Square checkout page.","taxRate":11.75,"checkoutEndpoint":"","currency":"USD","flavors":[]},"hero":[{"eyebrow":"Chicago's Wing Spot","title":"The Wings Everybody's Talkin' About","text":"Crispy, saucy, and made to order on North Clark Street. Bone-in, boneless, or cauliflower — pick your size and get in here.","button":"Order Now","image":"https://d1w7312wesee68.cloudfront.net/Vi-2CNmJcmSs11sFqAVCQo7Ngo4bVPpaapElScd_7M0/ext:webp/quality:85/c:1440:759:ce:0:69/plain/s3://toast-sites-resources-prod/restaurantImages/911dead9-b869-4b96-9a0d-a0cffdafa7c9/db29279f-89ce-4980-b2e1-cefb286192f3-2","target":"wings","bg":"brown"},{"eyebrow":"Game Day","title":"Bears Game Special","text":"40 wings, 8 dips (ranch or blue cheese), and a half tray of fries. Feed the whole squad for $54.99.","button":"Order Now","image":"https://d1w7312wesee68.cloudfront.net/4sn4VBo3DqUHPVlA4cqK55d4tG0rk6s8U_wH-3RMHjM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/c30194ff-0952-43cb-9d8d-1a2a0f6b7c7c.png","target":"bears-game-special","bg":"orange"},{"eyebrow":"Cauliflower Wings","title":"Plant-Powered Crunch","text":"All the sauce, all the crunch — no bones about it. Cauliflower wings from 6 to 50.","button":"Order Now","image":"https://d1w7312wesee68.cloudfront.net/bM_DIizzUNqiJaVjDfk88zaqqH1aviI_tEs-Rtjw4_8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cf282c1b-3a62-4c23-8a5d-e6a38dd7aefe.png","target":"cauliflower-wings","bg":"black"}],"promos":[{"title":"Luciano Fried Pickles are here 🥒","text":"Crunchy, tangy, and dangerously snackable. Add 'em to any order.","button":"Order Now","image":"https://d1w7312wesee68.cloudfront.net/xAbfnmfZWjGQvyPoJIIfN9YWdks11bXrDQVOI7czuDk/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/7ae738dc-7bee-474d-b059-86335b892388.png","bg":"brown","target":"appetizers"},{"title":"Meet the Bugsy Burger","text":"A smash-style burger built for big appetites. Add cheese or bacon and make it legendary.","button":"Order Now","image":"https://d1w7312wesee68.cloudfront.net/Gx0tLWdm-YLezSnQCKmzI4KNthbiWBPo2OaIyv6VvI8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/31cec222-b45c-4196-b9b4-50d969884477.png","bg":"orange","target":"burger-sandwiches"},{"title":"Load Up 🤤","text":"Loaded Sriracha Fries and Tots — piled high and sauced right.","button":"Order Now","image":"https://d1w7312wesee68.cloudfront.net/6M-ToqDcQsZIk8e8Pczc2zyZ0gUdBKq0zJLnoICNXK8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cdbe0f7e-261a-4054-a77f-3ec2f10258a2.png","bg":"black","target":"appetizers"},{"title":"Save Room for Cannoli","text":"Chocolate chip cream, caramel, or Oreo. The perfect finish.","button":"Order Now","image":"https://d1w7312wesee68.cloudfront.net/Zcr4CTtBYfwqS3KvYXTlAl9zvlollXDH53NpeLjY1e4/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b2d40a31-c98a-4d8e-9b8a-66bc9b3cfdd4.png","bg":"brown","target":"dessert"}],"pickupBand":{"eyebrow":"Hungry yet?","title":"Order Now for Pickup","button":"Order Now"},"menu":[{"id":"wings","name":"Wings","note":"Choose your flavor and dip in the notes.","items":[{"id":"wings","name":"Bone-In Wings","desc":"Classic crispy bone-in wings, tossed in your choice of sauce. Pick 6 up to 50.","price":12.99,"image":"https://d1w7312wesee68.cloudfront.net/_W4Nu88Gj48axY03N8S48z091O7x9q6Kabs834ihPOY/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/8d51e84c-62a0-416f-9431-75b5b9caa635.png","featured":true,"soldOut":false,"pickFlavor":true,"sizeLabel":"How many?","sizes":[{"label":"6 pieces","price":12.99},{"label":"12 pieces","price":21.99},{"label":"18 pieces","price":29.99},{"label":"24 pieces","price":39.99},{"label":"36 pieces","price":49.99},{"label":"50 pieces (6 dips, 5 flavors)","price":69.99}]},{"id":"wings-flats-drums","name":"All Flats or All Drums","desc":"Make it all flats or all drums — note which in the instructions.","price":5.0,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Choose","sizes":[{"label":"All Flats","price":5.0},{"label":"All Drums","price":5.0}]},{"id":"wings-extra-dip","name":"Extra Dipping Sauce","desc":"","price":1.5,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"wings-celery","name":"Celery & Carrots","desc":"","price":1.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]}]},{"id":"cauliflower-wings","name":"Cauliflower Wings","note":"","items":[{"id":"cauli","name":"Cauliflower Wings","desc":"Crispy battered cauliflower, sauced just like our wings. Pick 6 up to 50.","price":11.99,"image":"https://d1w7312wesee68.cloudfront.net/bM_DIizzUNqiJaVjDfk88zaqqH1aviI_tEs-Rtjw4_8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cf282c1b-3a62-4c23-8a5d-e6a38dd7aefe.png","featured":false,"soldOut":false,"pickFlavor":true,"sizeLabel":"How many?","sizes":[{"label":"6 pieces","price":11.99},{"label":"12 pieces","price":15.99},{"label":"18 pieces","price":22.99},{"label":"24 pieces","price":29.99},{"label":"36 pieces","price":37.99},{"label":"50 pieces (6 dips, 5 flavors)","price":52.99}]},{"id":"cauli-extra-dip","name":"Extra Dipping Sauce","desc":"","price":1.5,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"cauli-celery","name":"Celery & Carrots","desc":"","price":1.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]}]},{"id":"boneless-wings","name":"Boneless Wings","note":"","items":[{"id":"boneless","name":"Boneless Wings","desc":"All-white-meat boneless bites, tossed in your favorite sauce. Pick 6 up to 50.","price":11.99,"image":"https://d1w7312wesee68.cloudfront.net/b4-SBiraFCT23irBBwrtugWzU9RRWTgQYQkxWNygcNI/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/593d6416-5727-4fa6-9f11-bd02fa281f68.png","featured":true,"soldOut":false,"pickFlavor":true,"sizeLabel":"How many?","sizes":[{"label":"6 pieces","price":11.99},{"label":"12 pieces","price":20.99},{"label":"18 pieces","price":27.99},{"label":"24 pieces","price":37.99},{"label":"36 pieces","price":47.99},{"label":"50 pieces (6 dips, 5 flavors)","price":67.99}]},{"id":"boneless-extra-dip","name":"Extra Dipping Sauce","desc":"","price":0.5,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"boneless-celery","name":"Celery & Carrots","desc":"","price":1.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]}]},{"id":"appetizers","name":"Appetizers","note":"","items":[{"id":"luciano-fried-pickles","name":"Luciano Fried Pickles","desc":"","price":9.99,"image":"https://d1w7312wesee68.cloudfront.net/xAbfnmfZWjGQvyPoJIIfN9YWdks11bXrDQVOI7czuDk/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/7ae738dc-7bee-474d-b059-86335b892388.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"onion-rings","name":"Onion Rings","desc":"","price":8.99,"image":"https://d1w7312wesee68.cloudfront.net/0yyA68vISQkoniv38S3DGn81fZ5KIB2mIkBj9r1wx20/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/e7ebcdb9-21af-4c33-8084-8f634d19c006.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"gooey-cheese-sticks-5","name":"Gooey Cheese Sticks (5)","desc":"","price":8.99,"image":"https://d1w7312wesee68.cloudfront.net/4MEPAglc1ibVmBdbXn3V-69iajy68RPUAquPkYKa1QM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/579125a6-10f4-4590-8f27-4282d5e1ab45.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"chicken-tenders-with-fries-4","name":"Chicken Tenders with Fries (4)","desc":"","price":13.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"al-s-cheese-fries","name":"Al's Cheese Fries","desc":"","price":9.99,"image":"https://d1w7312wesee68.cloudfront.net/ieJ_Suz9bvx4hEtR_Aayx5gK2mgEmzc7Jq9e3wDa5mo/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/9761406f-4645-49b6-89c3-d5dfa691a772.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"loaded-sriracha-fries","name":"Loaded Sriracha Fries","desc":"","price":14.99,"image":"https://d1w7312wesee68.cloudfront.net/6M-ToqDcQsZIk8e8Pczc2zyZ0gUdBKq0zJLnoICNXK8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cdbe0f7e-261a-4054-a77f-3ec2f10258a2.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"loaded-sriracha-tater-tots","name":"Loaded Sriracha Tater Tots","desc":"","price":15.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"large-french-fries","name":"Large French Fries","desc":"","price":6.99,"image":"","featured":true,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"sweet-potato-fries","name":"Sweet Potato Fries","desc":"","price":6.99,"image":"https://d1w7312wesee68.cloudfront.net/iaQWbbuynRtbI968uNFGaaOVf2PkblcdamqwwrMLSlA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/859811d0-5e65-4e4e-9c57-8293eb9535df.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"tater-tots","name":"Tater Tots","desc":"","price":7.99,"image":"https://d1w7312wesee68.cloudfront.net/ZcPiOGWq0lVZ_zics1TdleAbCoFhqmqzOjRgKbj2gCU/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/2b7d6ca4-9b3a-46ed-afb2-84d3ff059a91.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"side-of-cheese","name":"Side of Cheese","desc":"","price":1.5,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"pizza-puff-with-fries","name":"Pizza Puff with Fries","desc":"A Chicago classic, served with fries.","price":13.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Filling","sizes":[{"label":"Beef","price":13.99},{"label":"Spinach","price":13.99}]},{"id":"mac-cheese-bites-5","name":"Mac & Cheese Bites (5)","desc":"","price":9.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Style","sizes":[{"label":"Plain","price":9.99},{"label":"Buffalo","price":10.99}]},{"id":"jalape-o-poppers-cream-cheese-6","name":"Jalapeño Poppers / Cream Cheese (6)","desc":"","price":9.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]}]},{"id":"platters","name":"Platters","note":"","items":[{"id":"rat-pack-platter","name":"Rat Pack Platter","desc":"","price":49.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"soprano-s-boneless-wings-platter","name":"Soprano's Boneless Wings Platter","desc":"","price":52.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]}]},{"id":"chicken-sandwiches","name":"Chicken Sandwiches","note":"","items":[{"id":"the-don","name":"The Don","desc":"","price":14.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"breaded-chicken-sandwich","name":"Breaded Chicken Sandwich","desc":"","price":13.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"uncle-junior-chicken-cheesesteak","name":"Uncle Junior Chicken Cheesesteak","desc":"","price":14.99,"image":"https://d1w7312wesee68.cloudfront.net/fqhMFfXQbKuXuSVYXxgopMwmu9yDd_Kvg7ITeqp969A/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cbdb2b0b-8bbb-4ba5-bc59-3f1613fb2edd.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]}]},{"id":"burger-sandwiches","name":"Burger Sandwiches","note":"","items":[{"id":"bugsy-burger","name":"Bugsy Burger","desc":"","price":13.99,"image":"https://d1w7312wesee68.cloudfront.net/Gx0tLWdm-YLezSnQCKmzI4KNthbiWBPo2OaIyv6VvI8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/31cec222-b45c-4196-b9b4-50d969884477.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"paulie-s-philly-cheese-steak","name":"Paulie's Philly Cheese Steak","desc":"","price":14.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"smash-burger","name":"Smash Burger","desc":"","price":13.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"burger-add-on","name":"Burger Add-On","desc":"Extra cheese or bacon.","price":1.75,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Add-on","sizes":[{"label":"Extra Cheese","price":1.75},{"label":"Add Bacon","price":1.75}]}]},{"id":"dessert","name":"Dessert","note":"","items":[{"id":"cannoli-chocolate-chip-cream","name":"Cannoli Chocolate Chip Cream","desc":"","price":5.99,"image":"https://d1w7312wesee68.cloudfront.net/Zcr4CTtBYfwqS3KvYXTlAl9zvlollXDH53NpeLjY1e4/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b2d40a31-c98a-4d8e-9b8a-66bc9b3cfdd4.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"caramel-cannoli","name":"Caramel Cannoli","desc":"","price":6.99,"image":"","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]},{"id":"oreo-chocolate-chip-cannoli","name":"Oreo Chocolate Chip Cannoli","desc":"","price":6.99,"image":"https://d1w7312wesee68.cloudfront.net/2iUEF7CdqU-fjWtzdpBgb5zUsnYHsIvrvHWhIzEHtKM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b645c132-7a1e-4f68-a249-ded638d33328.png","featured":false,"soldOut":false,"pickFlavor":false,"sizeLabel":"Size","sizes":[]}]},{"id":"lunch-special","name":"Lunch Special","note":"NEW — each combo includes fries, 1 sauce, 1 dip, and a drink (no refills).","items":[{"id":"6pc-lunch-combo","name":"6PC Lunch Combo","desc":"Includes fries, 1 sauce, 1 dip, and a drink (no refills).","price":10.99,"image":"https://d1w7312wesee68.cloudfront.net/Tpo3RwKM57pscLww8jMwmKqHNDa8CqXad-hqcg2yFsg/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/432dd32f-4581-4740-ad43-abf2d886237b.jpg","featured":false,"soldOut":true,"pickFlavor":true,"sizeLabel":"Style","sizes":[{"label":"Bone-In","price":14.99},{"label":"Boneless","price":10.99},{"label":"Mix & Match","price":14.99}]},{"id":"10pc-lunch-combo","name":"10PC Lunch Combo","desc":"Includes fries, 1 sauce, 1 dip, and a drink (no refills).","price":13.99,"image":"https://d1w7312wesee68.cloudfront.net/ZcWOkKrDDy2bhfX03KIKa07CGWdYUAAgyGF1AuZ33RA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/30c608af-42b0-4b32-9485-9a320a0ffdcb.jpg","featured":false,"soldOut":true,"pickFlavor":true,"sizeLabel":"Style","sizes":[{"label":"Bone-In","price":16.99},{"label":"Boneless","price":13.99},{"label":"Mix & Match","price":16.99}]}]},{"id":"bears-game-special","name":"Bears Game Special","note":"","items":[{"id":"bears-game-special","name":"Bears Game Special","desc":"40 wings, 8 dips (ranch or blue cheese), and a half tray of fries.","price":54.99,"image":"","featured":false,"soldOut":false,"pickFlavor":true,"sizeLabel":"Size","sizes":[]}]}],"about":{"title":"Wings Done the Badabing Way","text":"We're a neighborhood wing joint in Uptown Chicago serving bone-in, boneless, and cauliflower wings, loaded fries, sandwiches, and cannoli. Everything is cooked to order — fresh, hot, and sauced how you like it.","image":"https://d1w7312wesee68.cloudfront.net/Vi-2CNmJcmSs11sFqAVCQo7Ngo4bVPpaapElScd_7M0/ext:webp/quality:85/c:1440:759:ce:0:69/plain/s3://toast-sites-resources-prod/restaurantImages/911dead9-b869-4b96-9a0d-a0cffdafa7c9/db29279f-89ce-4980-b2e1-cefb286192f3-2"},"location":{"address":"4754 North Clark Street","city":"Chicago, IL 60640","phone":"(773) 654-3912","mapUrl":"https://www.google.com/maps/search/?api=1&query=4754+N+Clark+St+Chicago+IL+60640","hours":[{"day":"Monday","time":"Closed"},{"day":"Tuesday","time":"Closed"},{"day":"Wednesday","time":"From 11:30 AM"},{"day":"Thursday","time":"From 11:30 AM"},{"day":"Friday","time":"From 11:30 AM"},{"day":"Saturday","time":"From 11:30 AM"},{"day":"Sunday","time":"From 11:30 AM"}]},"social":{"facebook":"https://www.facebook.com/BadaBingWings/","instagram":"https://www.instagram.com/badabingwingszone/","tiktok":"https://www.tiktok.com/discover/badabing-wings"}}</script>
+<script>
+(function(){
+"use strict";
+let C;                       // site content
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+(Math.round(n*100)/100).toFixed(2);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get("bb_cart",[]);
+window.bbFallback=function(name){
+  const words=String(name||"Badabing").toUpperCase().split(/\s+/);const lines=[];let cur="";
+  words.forEach(w=>{if((cur+" "+w).trim().length>14){if(cur)lines.push(cur);cur=w}else cur=(cur+" "+w).trim()});if(cur)lines.push(cur);
+  const ls=lines.slice(0,3),y0=300-(ls.length-1)*34;
+  const t=ls.map((l,i)=>`<text x="400" y="${y0+i*68}" text-anchor="middle" font-family="Anton,Impact,Arial Black,sans-serif" font-size="60" fill="#fbf1e6" fill-opacity=".9">${esc(l)}</text>`).join("");
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2216"/><stop offset="1" stop-color="#7a4a2c"/></linearGradient><pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="3" height="28" fill="#fff" fill-opacity=".04"/></pattern></defs><rect width="800" height="600" fill="url(#g)"/><rect width="800" height="600" fill="url(#p)"/>${t}<text x="400" y="${y0+ls.length*68+10}" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="28" fill="#ff6b1a" letter-spacing="6">BADABING</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+};
+const OE=`onerror="this.onerror=null;this.src=bbFallback(this.alt)"`;
+let mode="pickup";
+
+async function load(){
+  try{
+    const r=await fetch("content.json?v="+Date.now(),{cache:"no-store"});
+    if(!r.ok) throw 0; C=await r.json();
+  }catch(e){ C=JSON.parse($("#default-content").textContent); }
+  render();
+}
+
+function logoHTML(){
+  const s=C.settings;
+  if(s.logo) return `<img src="${esc(s.logo)}" alt="${esc(s.name)}">`;
+  const w=(s.shortName||"BADABING");
+  return `<div><span class="word">${esc(w)} <span>WINGS</span></span><span class="sub">Wings Zone · Chicago</span></div>`;
+}
+function img(src,alt,name){
+  if(!src) return `<div class="noimg"><span>${esc(name||alt)}<small>Badabing</small></span></div>`;
+  return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" ${OE}>`;
+}
+function allItems(){const out=[];C.menu.forEach(c=>c.items.forEach(i=>out.push(i)));return out}
+function findItem(id){return allItems().find(i=>i.id===id)}
+
+function render(){
+  const s=C.settings,L=C.location;
+  document.title=`${s.name} | ${s.tagline}`;
+  $("#announce").textContent=s.announcement||""; $("#announce").hidden=!s.announcement;
+  $("#logo").innerHTML=logoHTML(); $("#flogo").innerHTML=logoHTML();
+  $("#ftag").textContent=s.tagline;
+  $("#orderNotice").innerHTML=s.orderNotice?`<span class="order-notice">${esc(s.orderNotice)}</span>`:"";
+  // hero
+  const n=C.hero.length;
+  $("#hero").innerHTML=`<div class="hero-track" id="heroTrack">${C.hero.map((h,i)=>`
+    <div class="slide bg-${esc(h.bg||"brown")}${i?"":" active"}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${n}" ${i?'aria-hidden="true"':""}>
+      <div class="texture"></div>
+      <div class="wrap inner">
+        <div class="copy">${h.eyebrow?`<div class="eyebrow">${esc(h.eyebrow)}</div>`:"<div></div>"}
+          ${i?`<h2>${esc(h.title)}</h2>`:`<h1>${esc(h.title)}</h1>`}
+          <p>${esc(h.text)}</p>
+          <div><a class="btn" href="#menu" data-cat="${esc(h.target||"")}" ${i?'tabindex="-1"':""}>${esc(h.button||"Order Now")}</a></div></div>
+        <div class="pic">${h.image?`<img src="${esc(h.image)}" alt="${esc(h.title)}" draggable="false" ${OE}>`:""}</div>
+      </div>
+    </div>`).join("")}</div>`+(n>1?`<div class="hero-ctrl"><button class="pp" id="prev" aria-label="Previous slide">‹</button><span class="slide-count" id="slideCount">1 / ${n}</span><div class="dots" id="dots">${C.hero.map((_,i)=>`<button data-i="${i}" class="${i?"":"on"}" aria-label="Go to slide ${i+1}"><i></i></button>`).join("")}</div><button class="pp" id="pause" aria-label="Pause slideshow">❚❚</button><button class="pp" id="next" aria-label="Next slide">›</button></div>`:"");
+  setupCarousel();
+  // ticker
+  const words=[s.tagline,"Bone-In","Boneless","Cauliflower","Loaded Fries","Cannoli","Order Online"].filter(Boolean);
+  const t=words.map(w=>`${esc(w)}<span>✦</span>`).join("");
+  $("#ticker").innerHTML=t+t+t+t;
+  // promos
+  $("#promos").innerHTML=C.promos.map(p=>`
+    <section class="promo bg-${esc(p.bg||"brown")}"><div class="wrap inner">
+      <div class="txt"><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p><a class="btn" href="#menu" data-cat="${esc(p.target||"")}">${esc(p.button||"Order Now")}</a></div>
+      <div>${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" ${OE}>`:""}</div>
+    </div></section>`).join("");
+  const b=C.pickupBand||{};
+  $("#band").innerHTML=`<div class="wrap"><div class="eyebrow">${esc(b.eyebrow||"Hungry yet?")}</div><h2>${esc(b.title||"Order Now for Pickup")}</h2><a class="btn" href="#menu">${esc(b.button||"Order Now")}</a></div>`;
+  renderMenu();
+  // about
+  const A=C.about;
+  $("#aboutInner").innerHTML=`<div><div class="eyebrow">Our Story</div><h2>${esc(A.title)}</h2><p>${esc(A.text)}</p></div><div>${A.image?`<img src="${esc(A.image)}" alt="${esc(A.title)}" loading="lazy" ${OE}>`:""}</div>`;
+  // visit
+  const tel=(L.phone||"").replace(/[^0-9+]/g,"");
+  $("#addr").innerHTML=`<p>${esc(L.address)}<br>${esc(L.city)}</p><p style="margin-top:1.2rem"><a class="btn ghost" href="${esc(L.mapUrl)}" target="_blank" rel="noopener">Get Directions</a></p>`;
+  const today=new Date().toLocaleDateString("en-US",{weekday:"long"});
+  $("#hours").innerHTML=L.hours.map(h=>`<li class="${h.day===today?"today":""}"><span>${esc(h.day)}</span><span>${esc(h.time)}</span></li>`).join("");
+  $("#contact").innerHTML=`<p><a href="tel:${esc(tel)}">${esc(L.phone)}</a></p><p style="color:var(--muted);margin-top:.4rem">Questions about your order? Give us a call.</p>`;
+  $("#fphone").href="tel:"+tel; $("#fphone").textContent=L.phone;
+  const icons={facebook:'<path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/>',instagram:'<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3c-2.4 0-2.7 0-3.7.1C4.9 3.2 3.2 4.9 3.1 8.3 3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3.4 1.8 5.1 5.2 5.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.4-.1 5.1-1.8 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.1-3.4-1.8-5.1-5.2-5.2C14.7 3 14.4 3 12 3z"/>',tiktok:'<path d="M16.6 3c.4 2.1 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.6c0 3.3-2.6 5.7-5.8 5.7S5 18.6 5 15.3c0-3.4 2.9-6 6.4-5.6v3.2c-1.6-.4-3.2.8-3.2 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.1 2.7-2.9V3h3.1z"/>'};
+  const soc=Object.entries(C.social||{}).filter(([k,v])=>v&&icons[k]);
+  $("#socials").innerHTML=soc.map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener" aria-label="${k}"><svg viewBox="0 0 24 24">${icons[k]}</svg></a>`).join("");
+  $("#fsocial").innerHTML=soc.map(([k,v])=>`<li><a href="${esc(v)}" target="_blank" rel="noopener">${k[0].toUpperCase()+k.slice(1)}</a></li>`).join("");
+  $("#copy").textContent=`© ${new Date().getFullYear()} ${s.name}. All rights reserved.`;
+  updateBag();
+}
+
+function priceLabel(i){
+  if(i.sizes&&i.sizes.length>1){const ps=i.sizes.map(z=>+z.price);const mn=Math.min(...ps),mx=Math.max(...ps);return mn===mx?money(mn):`<small>from</small>${money(mn)}`}
+  return money(i.sizes&&i.sizes.length?i.sizes[0].price:i.price);
+}
+function card(i){
+  const chips=(i.sizes&&i.sizes.length>1)?`<div class="chips">${i.sizes.map(z=>`<span>${esc(z.label.replace(/ pieces.*$/," pc").replace(/\s*\(.*\)/,""))}</span>`).join("")}</div>`:"";
+  return `<button class="card${i.soldOut?" sold":""}" data-id="${esc(i.id)}" ${i.soldOut?'aria-disabled="true"':""}>
+    <div class="ph">${img(i.image,i.name,i.name)}${i.soldOut?'<span class="tag out">Out of stock</span>':i.featured?'<span class="tag">Fan favorite</span>':""}</div>
+    <div class="name">${esc(i.name)}</div>
+    <div class="desc">${esc(i.desc||"")}</div>
+    ${chips}
+    <div class="foot"><span class="price">${priceLabel(i)}</span><span class="add">${i.soldOut?"Sold out":"+ Add"}</span></div>
+  </button>`;
+}
+function renderMenu(){
+  const feat=allItems().filter(i=>i.featured&&!i.soldOut);
+  const cats=[...(feat.length?[{id:"featured",name:"Fan Favorites",note:"The orders that keep Uptown coming back.",items:feat}]:[]),...C.menu.filter(c=>c.items.length)];
+  $("#catBar").innerHTML=cats.map((c,k)=>`<a href="#cat-${esc(c.id)}" class="${k?"":"on"}">${esc(c.name)}</a>`).join("");
+  $("#menuBody").innerHTML=cats.map(c=>`
+    <div class="cat" id="cat-${esc(c.id)}">
+      <div class="cat-title"><h3>${esc(c.name)}</h3><span class="count">${c.items.length} item${c.items.length>1?"s":""}</span></div>
+      <div class="cat-rule"></div>
+      ${c.note?`<p class="cat-note">${esc(c.note)}</p>`:""}
+      <div class="grid">${c.items.map(card).join("")}</div>
+    </div>`).join("");
+  // scrollspy
+  const links=[...document.querySelectorAll("#catBar a")];
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=links.find(a=>a.classList.contains("on"));on&&on.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}})},{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll(".cat").forEach(c=>obs.observe(c));
+}
+
+/* hero slider */
+let timer,paused=false,cur=0;
+const DUR=6500;
+function setupCarousel(){
+  const hero=$("#hero"),track=$("#heroTrack");const slides=[...hero.querySelectorAll(".slide")];const n=slides.length; if(n<2) return;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; if(reduce)paused=true;
+  hero.style.setProperty("--dur",DUR+"ms");
+  const dots=[...hero.querySelectorAll("#dots button")];
+  const go=k=>{cur=(k+n)%n;track.style.transform=`translateX(${-cur*100}%)`;
+    slides.forEach((s,i)=>{s.classList.toggle("active",i===cur);s.setAttribute("aria-hidden",i===cur?"false":"true");s.querySelectorAll("a").forEach(a=>a.tabIndex=i===cur?0:-1)});
+    dots.forEach((d,i)=>{d.classList.remove("on");d.classList.toggle("done",i<cur);void d.offsetWidth;if(i===cur)d.classList.add("on")});
+    $("#slideCount").textContent=`${cur+1} / ${n}`;start()};
+  const start=()=>{clearTimeout(timer);if(!paused)timer=setTimeout(()=>go(cur+1),DUR)};
+  const setPaused=p=>{paused=p;hero.classList.toggle("paused",p);const b=$("#pause");b.textContent=p?"▶":"❚❚";b.setAttribute("aria-label",p?"Play slideshow":"Pause slideshow");start()};
+  $("#prev").onclick=()=>go(cur-1); $("#next").onclick=()=>go(cur+1);
+  dots.forEach(d=>d.onclick=()=>go(+d.dataset.i));
+  $("#pause").onclick=()=>setPaused(!paused);
+  hero.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
+  // hold to pause on desktop hover
+  let hoverPause=false;
+  hero.addEventListener("mouseenter",()=>{if(!paused){hoverPause=true;clearTimeout(timer);hero.classList.add("paused")}});
+  hero.addEventListener("mouseleave",()=>{if(hoverPause){hoverPause=false;hero.classList.remove("paused");start()}});
+  // swipe / drag
+  let x0=null,dx=0,w=1,moved=false;
+  hero.addEventListener("pointerdown",e=>{if(e.target.closest("button,a"))return;x0=e.clientX;dx=0;moved=false;w=hero.offsetWidth;hero.classList.add("dragging");clearTimeout(timer)});
+  addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6)moved=true;track.style.transform=`translateX(calc(${-cur*100}% + ${dx}px))`});
+  const end=()=>{if(x0===null)return;hero.classList.remove("dragging");const t=dx;x0=null;if(Math.abs(t)>w*.15)go(cur+(t<0?1:-1));else go(cur)};
+  addEventListener("pointerup",end);addEventListener("pointercancel",end);
+  hero.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(timer);else start()});
+  setPaused(paused);
+}
+
+/* item modal */
+let mState=null;
+function openItem(id){
+  const i=findItem(id); if(!i||i.soldOut) return;
+  const sizes=(i.sizes&&i.sizes.length)?i.sizes:null;
+  mState={id,size:0,qty:1};
+  const flav=(i.pickFlavor&&C.settings.flavors&&C.settings.flavors.length)?`<div class="field"><span class="opt-label">Flavor</span><select id="mFlavor">${C.settings.flavors.map(f=>`<option>${esc(f)}</option>`).join("")}</select></div>`:"";
+  $("#modal").innerHTML=`<button class="close" id="mClose" aria-label="Close">✕</button>
+    <div class="mimg">${img(i.image,i.name,i.name)}</div>
+    <div class="mbody">
+      <h3>${esc(i.name)}</h3>
+      ${i.desc?`<p style="color:var(--muted)">${esc(i.desc)}</p>`:""}
+      ${sizes?`<div class="field"><span class="opt-label">${esc(i.sizeLabel||"Size")}</span><div class="sizes">${sizes.map((z,k)=>`<label><span><input type="radio" name="sz" value="${k}" ${k?"":"checked"}>${esc(z.label)}</span><span>${money(+z.price)}</span></label>`).join("")}</div></div>`:""}
+      ${flav}
+      <div class="field"><span class="opt-label">Special instructions</span><textarea id="mNote" rows="2" maxlength="200" placeholder="${i.pickFlavor?"Sauce, dip, extra crispy…":"Anything we should know?"}"></textarea></div>
+      <div class="mfoot"><div class="qty"><button id="qm" aria-label="Less">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div><button class="btn" id="mAdd"></button></div>
+    </div>`;
+  const upd=()=>{const p=sizes?+sizes[mState.size].price:+i.price;$("#qv").textContent=mState.qty;$("#mAdd").textContent=`Add to bag · ${money(p*mState.qty)}`};
+  document.querySelectorAll('input[name=sz]').forEach(r=>r.onchange=()=>{mState.size=+r.value;upd()});
+  $("#qm").onclick=()=>{mState.qty=Math.max(1,mState.qty-1);upd()};
+  $("#qp").onclick=()=>{mState.qty=Math.min(50,mState.qty+1);upd()};
+  $("#mClose").onclick=closeAll;
+  $("#mAdd").onclick=()=>{
+    const fl=$("#mFlavor")?$("#mFlavor").value:"";
+    const note=[fl,$("#mNote").value.trim()].filter(Boolean).join(" — ");
+    const sz=sizes?sizes[mState.size].label:"";
+    const ex=cart.find(c=>c.id===id&&c.size===sz&&c.note===note);
+    if(ex) ex.qty+=mState.qty; else cart.push({id,size:sz,note,qty:mState.qty});
+    store.set("bb_cart",cart); updateBag(); closeAll(); toast(`Added ${i.name} to your bag`);
+  };
+  upd();
+  $("#scrim").classList.add("on"); $("#modal").classList.add("on");
+  setTimeout(()=>$("#mAdd").focus(),50);
+}
+function closeAll(){$("#scrim").classList.remove("on");$("#modal").classList.remove("on");$("#drawer").classList.remove("on")}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2200)}
+
+/* bag */
+function linePrice(l){const i=findItem(l.id);if(!i)return 0;if(i.sizes&&i.sizes.length){const z=i.sizes.find(z=>z.label===l.size);return z?+z.price:0}return +i.price}
+function validCart(){cart=cart.filter(l=>{const i=findItem(l.id);return i&&!i.soldOut&&(!(i.sizes&&i.sizes.length)||i.sizes.some(z=>z.label===l.size))})}
+function updateBag(){validCart();store.set("bb_cart",cart);$("#bagCount").textContent=cart.reduce((a,l)=>a+l.qty,0)}
+function openBag(){renderBag();$("#scrim").classList.add("on");$("#drawer").classList.add("on")}
+function renderBag(){
+  const s=C.settings;
+  if(!s.pickupEnabled&&mode==="pickup")mode="delivery"; if(!s.deliveryEnabled&&mode==="delivery")mode="pickup";
+  if(!cart.length){$("#dbody").innerHTML=`<div class="empty"><p style="font-family:var(--display);font-size:1.6rem;color:var(--cream);text-transform:uppercase">Your bag is empty</p><p>Let's fix that.</p><p style="margin-top:1.4rem"><a class="btn" href="#menu" id="goMenu">Browse the Menu</a></p></div>`;$("#dfoot").innerHTML="";$("#goMenu").onclick=closeAll;return}
+  const sub=cart.reduce((a,l)=>a+linePrice(l)*l.qty,0);
+  const fee=mode==="delivery"?(+s.deliveryFee||0):0;
+  const tax=(sub+0)*(+s.taxRate||0)/100;
+  const minT=new Date(Date.now()+45*60000); const pad=n=>String(n).padStart(2,"0");
+  const minStr=`${minT.getFullYear()}-${pad(minT.getMonth()+1)}-${pad(minT.getDate())}T${pad(minT.getHours())}:${pad(minT.getMinutes())}`;
+  const saved=store.get("bb_customer",{});
+  $("#dbody").innerHTML=cart.map((l,k)=>{const i=findItem(l.id);return `<div class="line">
+      ${i.image?`<img src="${esc(i.image)}" alt="" onerror="this.className='thumb';this.removeAttribute('src')">`:`<div class="thumb"></div>`}
+      <div><div class="ln">${esc(i.name)}</div><div class="lm">${esc([l.size,l.note].filter(Boolean).join(" · "))}</div>
+      <div class="qty"><button data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${l.qty}</span><button data-k="${k}" data-d="1" aria-label="More">+</button></div></div>
+      <div style="font-weight:800">${money(linePrice(l)*l.qty)}</div></div>`}).join("")+`
+    ${(s.pickupEnabled&&s.deliveryEnabled)?`<div class="toggle"><button data-m="pickup" class="${mode==="pickup"?"on":""}">Pickup</button><button data-m="delivery" class="${mode==="delivery"?"on":""}">Delivery</button></div>`:""}
+    ${mode==="delivery"&&s.deliveryNote?`<div class="msg ok">${esc(s.deliveryNote)}</div>`:""}
+    <div class="field"><label for="cWhen">${mode==="pickup"?"Pickup":"Delivery"} time</label>
+      ${s.scheduledOnly?"":`<select id="cWhenType"><option value="asap">As soon as possible</option><option value="later">Schedule for later</option></select>`}
+      <input type="datetime-local" id="cWhen" min="${minStr}" value="${saved.when&&saved.when>minStr?saved.when:minStr}" ${s.scheduledOnly?"":"hidden"}></div>
+    <div class="field"><label for="cName">Name</label><input type="text" id="cName" autocomplete="name" value="${esc(saved.name||"")}"></div>
+    <div class="two"><div class="field"><label for="cPhone">Phone</label><input type="tel" id="cPhone" autocomplete="tel" value="${esc(saved.phone||"")}"></div>
+    <div class="field"><label for="cEmail">Email</label><input type="email" id="cEmail" autocomplete="email" value="${esc(saved.email||"")}"></div></div>
+    <div class="totals"><div><span>Subtotal</span><span>${money(sub)}</span></div>
+      ${fee?`<div><span>Delivery fee</span><span>${money(fee)}</span></div>`:""}
+      <div><span>Est. tax</span><span>${money(tax)}</span></div>
+      <div class="grand"><span>Estimated total</span><span>${money(sub+fee+tax)}</span></div></div>
+    <div id="cMsg"></div>`;
+  $("#dfoot").innerHTML=`<button class="btn" id="payBtn" ${s.orderingEnabled?"":"disabled"}>${s.orderingEnabled?"Continue to secure payment":"Online ordering paused"}</button>
+    <div class="square-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3.5 5.5v9h9v-9h-9zm2.2 2.2h4.6v4.6H9.7z"/></svg>You'll pay on Square's secure checkout page.</div>`;
+  document.querySelectorAll(".line .qty button").forEach(b=>b.onclick=()=>{const l=cart[+b.dataset.k];l.qty+=+b.dataset.d;if(l.qty<1)cart.splice(+b.dataset.k,1);store.set("bb_cart",cart);updateBag();renderBag()});
+  document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;renderBag()});
+  const wt=$("#cWhenType"); if(wt) wt.onchange=()=>{$("#cWhen").hidden=wt.value!=="later"};
+  $("#payBtn").onclick=checkout;
+}
+async function checkout(){
+  const s=C.settings,msg=$("#cMsg");
+  const name=$("#cName").value.trim(),phone=$("#cPhone").value.trim(),email=$("#cEmail").value.trim();
+  const asap=$("#cWhenType")&&$("#cWhenType").value==="asap";
+  const when=$("#cWhen").value;
+  const err=t=>{msg.innerHTML=`<div class="msg err">${esc(t)}</div>`};
+  if(!name) return err("Please add your name.");
+  if(phone.replace(/\D/g,"").length<10) return err("Please add a phone number so we can reach you about your order.");
+  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err("That email doesn't look right.");
+  if(!asap&&(!when||new Date(when)<new Date(Date.now()+30*60000))) return err("Please pick a time at least 30 minutes from now.");
+  store.set("bb_customer",{name,phone,email,when});
+  if(!s.checkoutEndpoint) return err(`Online payment is still being set up. Please call ${C.location.phone} to place your order.`);
+  const btn=$("#payBtn");btn.disabled=true;btn.textContent="Opening Square checkout…";
+  try{
+    const r=await fetch(s.checkoutEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      items:cart.map(l=>({id:l.id,size:l.size,qty:l.qty,note:l.note})),
+      fulfillment:mode,when:asap?null:new Date(when).toISOString(),customer:{name,phone,email},
+      returnUrl:location.origin+location.pathname+"?order=success"})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.url) throw new Error(d.error||"We couldn't start checkout.");
+    location.href=d.url;
+  }catch(e){err(e.message+" Please try again or call "+C.location.phone+".");btn.disabled=false;btn.textContent="Continue to secure payment"}
+}
+
+/* events */
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".card"); if(c){openItem(c.dataset.id);return}
+  const a=e.target.closest("a[data-cat]");
+  if(a&&a.dataset.cat){const t=document.getElementById("cat-"+a.dataset.cat);if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth"})}}
+});
+$("#bagBtn").onclick=openBag; $("#closeDrawer").onclick=closeAll; $("#scrim").onclick=closeAll;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+if(new URLSearchParams(location.search).get("order")==="success"){cart=[];store.set("bb_cart",cart);$("#thanks").hidden=false;history.replaceState(null,"",location.pathname)}
+load();
+})();
+</script>
+</body>
+</html>

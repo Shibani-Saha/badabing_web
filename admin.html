@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Badabing Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0e0a08;--ink:#17110d;--panel:#211812;--brown:#3a2216;--orange:#ff6b1a;--cream:#fbf1e6;--muted:#b9a698;--line:rgba(255,255,255,.12);--red:#e2553f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--black);color:var(--cream);font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+h1,h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:400}
+.btn{background:var(--orange);color:#fff;font-weight:800;padding:.6em 1.2em;border-radius:999px;font-size:.9rem}
+.btn:hover{filter:brightness(1.1)}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--cream)}
+.btn.sec:hover{border-color:var(--orange)}
+.btn.danger{background:transparent;color:var(--red);border:1.5px solid rgba(226,85,63,.5)}
+.btn.sm{padding:.35em .8em;font-size:.8rem}
+.btn:disabled{opacity:.5;cursor:wait}
+input,textarea,select{width:100%;background:var(--black);color:var(--cream);border:1.5px solid var(--line);border-radius:10px;padding:.6rem .75rem;font:inherit}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange)}
+input[type=checkbox]{width:auto;accent-color:var(--orange);transform:scale(1.25)}
+label.f{display:grid;gap:.3rem;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+label.f input,label.f textarea,label.f select{text-transform:none;letter-spacing:0;font-weight:400;font-size:.95rem;color:var(--cream)}
+label.chk{display:flex;gap:.6rem;align-items:center;font-weight:600;font-size:.9rem}
+.hint{font-size:.8rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:2rem}
+.lcard{background:var(--ink);border:1px solid var(--line);border-radius:20px;padding:2.4rem;width:min(520px,100%);display:grid;gap:1rem}
+.lcard h1{font-size:2.2rem;color:var(--orange)}
+/* app */
+#app{display:none;min-height:100vh;grid-template-columns:240px 1fr}
+#app.on{display:grid}
+aside{background:var(--ink);border-right:1px solid var(--line);padding:1.5rem 1rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:.3rem}
+aside h1{font-size:1.6rem;color:var(--orange);padding:0 .6rem .8rem}
+aside button.tab{text-align:left;padding:.7rem .9rem;border-radius:10px;font-weight:700;color:var(--muted)}
+aside button.tab:hover{background:var(--panel);color:var(--cream)}
+aside button.tab.on{background:var(--orange);color:#fff}
+aside .spacer{flex:1}
+main{padding:0 0 6rem}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(14,10,8,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.topbar h2{font-size:1.7rem;flex:1}
+#status{font-size:.85rem;color:var(--muted)}
+#status.dirty{color:var(--orange);font-weight:700}
+.content{padding:2rem;display:grid;gap:1.5rem;max-width:1100px}
+.panel{background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:1.5rem;display:grid;gap:1rem}
+.panel h3{font-size:1.05rem;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.imgf{display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:start}
+.imgf .pv{width:120px;height:90px;border-radius:10px;background:var(--brown) center/cover no-repeat;border:1px solid var(--line)}
+.imgf .acts{display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;display:grid;gap:.9rem}
+.item.soldout{border-color:rgba(226,85,63,.5)}
+.ihead{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.ihead strong{flex:1;font-size:1rem}
+.sizes{display:grid;gap:.5rem}
+.sizes .sz{display:grid;grid-template-columns:1fr 120px auto;gap:.5rem}
+.cat{border:1px solid var(--line);border-radius:16px;background:var(--ink)}
+.cat>summary{list-style:none;cursor:pointer;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem}
+.cat>summary::-webkit-details-marker{display:none}
+.cat>summary b{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:1.35rem;font-weight:400;flex:1}
+.cat>summary span{color:var(--muted);font-size:.85rem}
+.cat .cbody{padding:0 1.4rem 1.4rem;display:grid;gap:1rem}
+.msg{padding:.8rem 1rem;border-radius:10px;font-size:.9rem}
+.msg.err{background:rgba(226,85,63,.15);border:1px solid rgba(226,85,63,.5)}
+.msg.ok{background:rgba(255,107,26,.12);border:1px solid rgba(255,107,26,.45)}
+.mv{display:flex;gap:.3rem}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--orange);color:#fff;padding:.8rem 1.2rem;border-radius:12px;font-weight:700;transform:translateY(120px);transition:.25s;z-index:50;max-width:420px}
+.toast.on{transform:none}.toast.err{background:var(--red)}
+@media(max-width:800px){#app.on{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}aside h1,aside .spacer{display:none}.imgf{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="lcard">
+    <h1>Badabing Admin</h1>
+    <p class="hint" style="font-size:.9rem">Sign in with your GitHub access token. Changes you save here are written straight to the website's GitHub repository and go live in about a minute.</p>
+    <label class="f">GitHub username / organization<input id="lOwner" autocomplete="username" placeholder="e.g. badabingwings"></label>
+    <label class="f">Repository name<input id="lRepo" placeholder="e.g. badabingwingszone.com"></label>
+    <label class="f">Branch<input id="lBranch" value="main"></label>
+    <label class="f">Access token<input id="lToken" type="password" autocomplete="current-password" placeholder="github_pat_…">
+      <span class="hint">A fine-grained token with <b>Contents: Read and write</b> access to this one repository. See the setup guide.</span></label>
+    <label class="chk"><input type="checkbox" id="lRemember"> Remember me on this device</label>
+    <div id="lMsg"></div>
+    <button class="btn" id="lGo">Open the editor</button>
+  </div>
+</section>
+
+<div id="app">
+  <aside>
+    <h1>Badabing</h1>
+    <button class="tab on" data-tab="menu">🍗 Menu</button>
+    <button class="tab" data-tab="home">🏠 Homepage</button>
+    <button class="tab" data-tab="visit">📍 Location &amp; Hours</button>
+    <button class="tab" data-tab="ordering">💳 Ordering &amp; Payments</button>
+    <button class="tab" data-tab="general">⚙️ Brand &amp; Social</button>
+    <div class="spacer"></div>
+    <button class="tab" id="logout">↩ Sign out</button>
+  </aside>
+  <main>
+    <div class="topbar">
+      <h2 id="tabTitle">Menu</h2>
+      <span id="status">All changes saved</span>
+      <a class="btn sec" id="viewSite" target="_blank" rel="noopener">View site ↗</a>
+      <button class="btn sec" id="backup">Download backup</button>
+      <button class="btn" id="save">Save &amp; publish</button>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<input type="file" id="filePick" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let gh=null, C=null, sha=null, dirty=false, tab="menu";
+const localPreview={}; // path -> dataURL for freshly uploaded images
+
+/* ---------- GitHub API ---------- */
+const api=(path,opt={})=>fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/${path}`,{...opt,headers:{Authorization:`Bearer ${gh.token}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.headers||{})}});
+const b64enc=str=>{const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+async function loadContent(){
+  const r=await api(`contents/content.json?ref=${encodeURIComponent(gh.branch)}`);
+  if(r.status===401) throw new Error("GitHub didn't accept that token. Check it hasn't expired and has Contents read/write access.");
+  if(r.status===404) throw new Error("Couldn't find content.json in that repository/branch. Check the username, repository name and branch.");
+  if(!r.ok) throw new Error("GitHub error "+r.status);
+  const d=await r.json(); sha=d.sha; C=JSON.parse(b64dec(d.content));
+}
+async function putFile(path,b64,message,fileSha){
+  const r=await api(`contents/${path.split("/").map(encodeURIComponent).join("/")}`,{method:"PUT",body:JSON.stringify({message,content:b64,branch:gh.branch,...(fileSha?{sha:fileSha}:{})})});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===409||r.status===422&&/sha/i.test(d.message||"")) throw new Error("Someone else saved changes since you opened the editor. Download a backup, reload, and re-apply your edits.");
+  if(!r.ok) throw new Error(d.message||("GitHub error "+r.status));
+  return d;
+}
+
+/* ---------- path helpers ---------- */
+const get=(p)=>p.split(".").reduce((o,k)=>o?.[k],C);
+function set(p,v){const ks=p.split(".");const last=ks.pop();const o=ks.reduce((o,k)=>o[k],C);o[last]=v;markDirty()}
+function markDirty(){dirty=true;$("#status").textContent="Unsaved changes";$("#status").className="dirty"}
+function toast(t,err){const el=$("#toast");el.textContent=t;el.className="toast on"+(err?" err":"");clearTimeout(el._t);el._t=setTimeout(()=>el.className="toast",4000)}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
+
+/* ---------- field builders ---------- */
+const txt=(p,label,hint="")=>`<label class="f">${label}<input data-p="${p}" value="${esc(get(p))}">${hint?`<span class="hint">${hint}</span>`:""}</label>`;
+const area=(p,label,rows=3)=>`<label class="f">${label}<textarea data-p="${p}" rows="${rows}">${esc(get(p))}</textarea></label>`;
+const num=(p,label,hint="")=>`<label class="f">${label}<input type="number" step="0.01" min="0" data-p="${p}" data-num="1" value="${esc(get(p))}">${hint?`<span class="hint">${hint}</span>`:""}</label>`;
+const chk=(p,label)=>`<label class="chk"><input type="checkbox" data-p="${p}" data-bool="1" ${get(p)?"checked":""}> ${label}</label>`;
+const sel=(p,label,opts)=>`<label class="f">${label}<select data-p="${p}">${opts.map(([v,t])=>`<option value="${esc(v)}" ${get(p)===v?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+function previewSrc(v){if(!v)return"";if(localPreview[v])return localPreview[v];if(/^https?:/.test(v))return v;return `https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/${gh.branch}/${v}`}
+const imgF=(p,label)=>{const v=get(p)||"";return `<div class="imgf"><div class="pv" data-pv="${p}" style="background-image:${v?`url('${esc(previewSrc(v))}')`:"none"}"></div>
+  <div><label class="f">${label}<input data-p="${p}" data-img="1" value="${esc(v)}" placeholder="Upload a photo or paste an image link"></label>
+  <div class="acts"><button class="btn sm" data-upload="${p}">Upload photo</button>${v?`<button class="btn sm sec" data-clear="${p}">Remove</button>`:""}</div></div></div>`};
+const mv=(arrP,i,n)=>`<div class="mv"><button class="btn sm sec" data-mv="${arrP}" data-i="${i}" data-d="-1" ${i?"":"disabled"} title="Move up">↑</button><button class="btn sm sec" data-mv="${arrP}" data-i="${i}" data-d="1" ${i<n-1?"":"disabled"} title="Move down">↓</button><button class="btn sm danger" data-del="${arrP}" data-i="${i}">Delete</button></div>`;
+
+/* ---------- tabs ---------- */
+const TABS={
+ menu(){
+  return `<div class="msg ok">Tap a category to open it. Items with several sizes (like wings) show one card on the site with a size picker — add a size for each option and its price. Leave sizes empty for single-price items.</div>
+  ${C.menu.map((c,ci)=>`<details class="cat" ${openCats.has(ci)?"open":""} data-ci="${ci}"><summary><b>${esc(c.name)}</b><span>${c.items.length} items</span>${mv("menu",ci,C.menu.length)}</summary>
+    <div class="cbody">
+      <div class="row">${txt(`menu.${ci}.name`,"Category name")}${txt(`menu.${ci}.note`,"Category note (optional)")}</div>
+      ${c.items.map((it,ii)=>{const P=`menu.${ci}.items.${ii}`;return `<div class="item ${it.soldOut?"soldout":""}">
+        <div class="ihead"><strong>${esc(it.name)||"New item"}</strong>${mv(`menu.${ci}.items`,ii,c.items.length)}</div>
+        <div class="row">${txt(P+".name","Item name")}${(it.sizes&&it.sizes.length)?`<label class="f">Price<input disabled value="Set by sizes below"></label>`:num(P+".price","Price ($)")}</div>
+        ${area(P+".desc","Description",2)}
+        ${imgF(P+".image","Photo")}
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap">${chk(P+".soldOut","Out of stock")}${chk(P+".featured","Show in Fan Favorites")}${chk(P+".pickFlavor","Ask for flavor")}</div>
+        <div class="sizes"><label class="f">Size / option choices <span class="hint">e.g. 6 pieces, 12 pieces… The site shows "from" the lowest price.</span></label>
+          ${(it.sizes&&it.sizes.length)?txt(P+".sizeLabel","Choice heading shown to customers"):""}
+          ${(it.sizes||[]).map((z,zi)=>`<div class="sz"><input data-p="${P}.sizes.${zi}.label" value="${esc(z.label)}" placeholder="Label"><input type="number" step="0.01" min="0" data-num="1" data-p="${P}.sizes.${zi}.price" value="${esc(z.price)}"><button class="btn sm danger" data-del="${P}.sizes" data-i="${zi}">✕</button></div>`).join("")}
+          <div><button class="btn sm sec" data-addsize="${P}">+ Add size/option</button></div></div>
+      </div>`}).join("")}
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn" data-additem="${ci}">+ Add item</button></div>
+    </div></details>`).join("")}
+  <div><button class="btn sec" id="addCat">+ Add category</button></div>`;
+ },
+ home(){
+  return `<div class="panel"><h3>Homepage slider <button class="btn sm" data-addhero>+ Add slide</button></h3>
+    ${C.hero.map((h,i)=>`<div class="item"><div class="ihead"><strong>Slide ${i+1}</strong>${mv("hero",i,C.hero.length)}</div>
+      <div class="row">${txt(`hero.${i}.eyebrow`,"Small script text")}${txt(`hero.${i}.title`,"Big headline")}</div>
+      ${area(`hero.${i}.text`,"Text",2)}
+      <div class="row">${txt(`hero.${i}.button`,"Button text")}${catSel(`hero.${i}.target`)}${sel(`hero.${i}.bg`,"Background",[["brown","Brown"],["orange","Orange"],["black","Black"]])}</div>
+      ${imgF(`hero.${i}.image`,"Photo (shown in a circle)")}</div>`).join("")}</div>
+   <div class="panel"><h3>Promo blocks <button class="btn sm" data-addpromo>+ Add promo</button></h3>
+    ${C.promos.map((p,i)=>`<div class="item"><div class="ihead"><strong>${esc(p.title)}</strong>${mv("promos",i,C.promos.length)}</div>
+      <div class="row">${txt(`promos.${i}.title`,"Headline")}${txt(`promos.${i}.button`,"Button text")}</div>
+      ${area(`promos.${i}.text`,"Text",2)}
+      <div class="row">${sel(`promos.${i}.bg`,"Background",[["brown","Brown"],["orange","Orange"],["black","Black"]])}${catSel(`promos.${i}.target`)}</div>
+      ${imgF(`promos.${i}.image`,"Photo")}</div>`).join("")}</div>
+   <div class="panel"><h3>"Hungry yet?" banner</h3><div class="row">${txt("pickupBand.eyebrow","Small text")}${txt("pickupBand.title","Headline")}${txt("pickupBand.button","Button")}</div></div>
+   <div class="panel"><h3>About section</h3>${txt("about.title","Headline")}${area("about.text","Text",4)}${imgF("about.image","Photo")}</div>`;
+ },
+ visit(){
+  return `<div class="panel"><h3>Address &amp; phone</h3><div class="row">${txt("location.address","Street address")}${txt("location.city","City, state, ZIP")}${txt("location.phone","Phone")}</div>${txt("location.mapUrl","Google Maps link")}</div>
+   <div class="panel"><h3>Hours</h3><p class="hint">Type exactly what customers should see, e.g. "11:30 AM – 10:00 PM" or "Closed".</p>
+   ${C.location.hours.map((h,i)=>`<div class="row">${txt(`location.hours.${i}.day`,"Day")}${txt(`location.hours.${i}.time`,"Hours")}</div>`).join("")}</div>`;
+ },
+ ordering(){
+  return `<div class="panel"><h3>Online ordering</h3>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap">${chk("settings.orderingEnabled","Accept online orders")}${chk("settings.scheduledOnly","Scheduled orders only (no ASAP)")}${chk("settings.pickupEnabled","Offer pickup")}${chk("settings.deliveryEnabled","Offer delivery")}</div>
+    ${txt("settings.orderNotice","Notice shown above the menu","e.g. Only accepting scheduled orders. Leave blank to hide.")}
+    <div class="row">${num("settings.deliveryFee","Delivery fee ($)")}${num("settings.taxRate","Sales tax rate (%)","Confirm your exact restaurant tax rate.")}</div>
+    ${txt("settings.deliveryNote","Delivery note shown in the bag")}
+    <label class="f">Sauce flavors <span class="hint">One per line. Items marked "Ask for flavor" show this list as a dropdown. Leave empty to let customers type it in the notes.</span>
+      <textarea id="flavors" rows="5">${esc((C.settings.flavors||[]).join("\n"))}</textarea></label></div>
+   <div class="panel"><h3>Square payments</h3>
+    ${txt("settings.checkoutEndpoint","Checkout service URL","The address of your Square checkout worker, e.g. https://badabing-checkout.yourname.workers.dev — see the setup guide. Until this is filled in, customers are asked to call to order.")}
+    <p class="hint">Your Square access token is <b>never</b> stored here — it lives only in the checkout worker's secret settings.</p></div>`;
+ },
+ general(){
+  return `<div class="panel"><h3>Brand</h3><div class="row">${txt("settings.name","Restaurant name")}${txt("settings.shortName","Logo word (used when no logo image)")}</div>
+    ${txt("settings.tagline","Tagline")}${txt("settings.announcement","Top orange announcement bar","Leave blank to hide.")}${imgF("settings.logo","Logo image (optional, transparent PNG works best)")}</div>
+   <div class="panel"><h3>Social links</h3><div class="row">${txt("social.facebook","Facebook")}${txt("social.instagram","Instagram")}${txt("social.tiktok","TikTok")}</div></div>`;
+ }
+};
+const catSel=p=>sel(p,"Button jumps to",[["","Top of menu"],...C.menu.map(c=>[c.id,c.name])]);
+const openCats=new Set([0]);
+const TITLES={menu:"Menu",home:"Homepage",visit:"Location & Hours",ordering:"Ordering & Payments",general:"Brand & Social"};
+function render(){
+  const y=scrollY;
+  $("#content").innerHTML=TABS[tab](); $("#tabTitle").textContent=TITLES[tab];
+  document.querySelectorAll("aside .tab[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  document.querySelectorAll("details.cat").forEach(d=>d.addEventListener("toggle",()=>{d.open?openCats.add(+d.dataset.ci):openCats.delete(+d.dataset.ci)}));
+  scrollTo(0,y);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.id==="flavors"){C.settings.flavors=el.value.split("\n").map(s=>s.trim()).filter(Boolean);markDirty();return}
+  const p=el.dataset.p; if(!p) return;
+  let v=el.dataset.bool?el.checked:el.dataset.num?(el.value===""?0:Math.round(parseFloat(el.value)*100)/100):el.value;
+  set(p,v);
+  if(el.dataset.img){const pv=document.querySelector(`[data-pv="${p}"]`);if(pv)pv.style.backgroundImage=v?`url('${previewSrc(v)}')`:"none"}
+});
+document.addEventListener("change",e=>{const el=e.target;if(el.dataset.bool||el.tagName==="SELECT"){if(el.dataset.p){set(el.dataset.p,el.dataset.bool?el.checked:el.value);render()}}});
+let uploadTarget=null;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.closest("summary")&&(b.dataset.mv||b.dataset.del)) e.preventDefault();
+  if(b.dataset.tab){tab=b.dataset.tab;render();scrollTo(0,0);return}
+  if(b.dataset.mv){const a=get(b.dataset.mv),i=+b.dataset.i,j=i+ +b.dataset.d;[a[i],a[j]]=[a[j],a[i]];if(b.dataset.mv==="menu"){openCats.clear()}markDirty();render();return}
+  if(b.dataset.del){const a=get(b.dataset.del),i=+b.dataset.i;const what=b.dataset.del==="menu"?`the whole "${a[i].name}" category and its items`:(a[i].name||a[i].title||a[i].label||"this");if(!confirm(`Delete ${what}?`))return;a.splice(i,1);if(b.dataset.del==="menu")openCats.clear();markDirty();render();return}
+  if(b.dataset.additem){const c=C.menu[+b.dataset.additem];const ids=new Set(C.menu.flatMap(c=>c.items.map(i=>i.id)));let id="item-"+Date.now().toString(36);while(ids.has(id))id+="x";c.items.push({id,name:"New item",desc:"",price:0,image:"",featured:false,soldOut:false,pickFlavor:false,sizeLabel:"Size",sizes:[]});markDirty();render();return}
+  if(b.dataset.addsize){const it=get(b.dataset.addsize);it.sizes=it.sizes||[];it.sizes.push({label:"",price:it.price||0});markDirty();render();return}
+  if(b.id==="addCat"){const name=prompt("New category name?");if(!name)return;let id=slug(name);while(C.menu.some(c=>c.id===id))id+="-2";C.menu.push({id,name,note:"",items:[]});openCats.add(C.menu.length-1);markDirty();render();return}
+  if(b.hasAttribute("data-addhero")){C.hero.push({eyebrow:"",title:"New slide",text:"",button:"Order Now",image:"",target:"",bg:"brown"});markDirty();render();return}
+  if(b.hasAttribute("data-addpromo")){C.promos.push({title:"New promo",text:"",button:"Order Now",image:"",bg:"brown",target:""});markDirty();render();return}
+  if(b.dataset.clear){set(b.dataset.clear,"");render();return}
+  if(b.dataset.upload){uploadTarget=b.dataset.upload;$("#filePick").value="";$("#filePick").click();return}
+});
+
+/* image upload: shrink in browser, commit to images/ folder */
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("That file isn't an image we can read. Try a JPG or PNG."));im.onload=()=>{
+  const max=1600,sc=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
+  const png=/png|webp/i.test(file.type);const ctx=cv.getContext("2d");if(!png){ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height)}ctx.drawImage(im,0,0,cv.width,cv.height);
+  res({dataUrl:cv.toDataURL(png?"image/png":"image/jpeg",.85),ext:png?"png":"jpg"})};im.src=fr.result};fr.readAsDataURL(file)})}
+$("#filePick").onchange=async e=>{
+  const f=e.target.files[0]; if(!f||!uploadTarget) return;
+  const target=uploadTarget; const btn=document.querySelector(`[data-upload="${target}"]`); if(btn){btn.disabled=true;btn.textContent="Uploading…"}
+  try{
+    const {dataUrl,ext}=await shrink(f);
+    const path=`images/${Date.now().toString(36)}-${slug(f.name.replace(/\.[^.]+$/,"")).slice(0,40)}.${ext}`;
+    await putFile(path,dataUrl.split(",")[1],`Upload image ${path}`);
+    localPreview[path]=dataUrl; set(target,path); render();
+    toast("Photo uploaded. Click Save & publish to put it on the site.");
+  }catch(err){toast(err.message,true);if(btn){btn.disabled=false;btn.textContent="Upload photo"}}
+};
+
+function validate(){
+  const probs=[];
+  C.menu.forEach(c=>c.items.forEach(i=>{
+    if(!i.name.trim())probs.push(`An item in ${c.name} has no name.`);
+    if(i.sizes&&i.sizes.length){i.sizes=i.sizes.filter(z=>z.label.trim()||z.price);if(i.sizes.some(z=>!z.label.trim()))probs.push(`${i.name}: every size needs a label.`);if(i.sizes.length)i.price=Math.min(...i.sizes.map(z=>+z.price));}
+    else if(!(+i.price>0)&&!i.soldOut)probs.push(`${i.name} has no price.`);
+  }));
+  return probs;
+}
+$("#save").onclick=async()=>{
+  const probs=validate(); if(probs.length){toast(probs.slice(0,3).join(" "),true);return}
+  const b=$("#save");b.disabled=true;b.textContent="Publishing…";
+  try{
+    const d=await putFile("content.json",b64enc(JSON.stringify(C,null,2)),"Update site content from admin",sha);
+    sha=d.content.sha; dirty=false; $("#status").textContent="Published — live in about a minute"; $("#status").className="";
+    toast("Saved! Your website updates in about a minute.");
+  }catch(err){toast(err.message,true)}
+  b.disabled=false;b.textContent="Save & publish";
+};
+$("#backup").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,2)],{type:"application/json"}));a.download=`badabing-content-${new Date().toISOString().slice(0,10)}.json`;a.click()};
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+$("#logout").onclick=()=>{if(dirty&&!confirm("You have unsaved changes. Sign out anyway?"))return;LS.del("bb_admin");dirty=false;location.reload()};
+
+async function start(cfg){
+  gh=cfg; $("#lMsg").innerHTML=""; $("#lGo").disabled=true; $("#lGo").textContent="Connecting…";
+  try{
+    await loadContent();
+    $("#login").style.display="none"; $("#app").classList.add("on");
+    $("#viewSite").href=location.origin+location.pathname.replace(/admin\.html$/,"");
+    render();
+  }catch(err){$("#lMsg").innerHTML=`<div class="msg err">${esc(err.message)}</div>`;$("#lGo").disabled=false;$("#lGo").textContent="Open the editor"}
+}
+$("#lGo").onclick=()=>{
+  const cfg={owner:$("#lOwner").value.trim(),repo:$("#lRepo").value.trim(),branch:$("#lBranch").value.trim()||"main",token:$("#lToken").value.trim()};
+  if(!cfg.owner||!cfg.repo||!cfg.token){$("#lMsg").innerHTML=`<div class="msg err">Fill in the username, repository and token.</div>`;return}
+  if($("#lRemember").checked)LS.set("bb_admin",cfg); else LS.del("bb_admin");
+  start(cfg);
+};
+const saved=LS.get("bb_admin");
+if(saved){$("#lOwner").value=saved.owner;$("#lRepo").value=saved.repo;$("#lBranch").value=saved.branch;$("#lToken").value=saved.token;$("#lRemember").checked=true;start(saved)}
+})();
+</script>
+</body>
+</html>

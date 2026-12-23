@@ -1,0 +1,811 @@
+{
+  "settings": {
+    "name": "Badabing Wings Zone",
+    "shortName": "BADABING",
+    "tagline": "Best chicken wings in town!",
+    "logo": "",
+    "announcement": "🔥 BEST CHICKEN WINGS IN TOWN! Order online for pickup or delivery.",
+    "orderNotice": "Only accepting scheduled orders",
+    "orderingEnabled": true,
+    "scheduledOnly": true,
+    "pickupEnabled": true,
+    "deliveryEnabled": true,
+    "deliveryFee": 4.99,
+    "deliveryNote": "Delivery address is collected on the secure Square checkout page.",
+    "taxRate": 11.75,
+    "checkoutEndpoint": "",
+    "currency": "USD",
+    "flavors": []
+  },
+  "hero": [
+    {
+      "eyebrow": "Chicago's Wing Spot",
+      "title": "The Wings Everybody's Talkin' About",
+      "text": "Crispy, saucy, and made to order on North Clark Street. Bone-in, boneless, or cauliflower — pick your size and get in here.",
+      "button": "Order Now",
+      "image": "https://d1w7312wesee68.cloudfront.net/Vi-2CNmJcmSs11sFqAVCQo7Ngo4bVPpaapElScd_7M0/ext:webp/quality:85/c:1440:759:ce:0:69/plain/s3://toast-sites-resources-prod/restaurantImages/911dead9-b869-4b96-9a0d-a0cffdafa7c9/db29279f-89ce-4980-b2e1-cefb286192f3-2",
+      "target": "wings",
+      "bg": "brown"
+    },
+    {
+      "eyebrow": "Game Day",
+      "title": "Bears Game Special",
+      "text": "40 wings, 8 dips (ranch or blue cheese), and a half tray of fries. Feed the whole squad for $54.99.",
+      "button": "Order Now",
+      "image": "https://d1w7312wesee68.cloudfront.net/4sn4VBo3DqUHPVlA4cqK55d4tG0rk6s8U_wH-3RMHjM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/c30194ff-0952-43cb-9d8d-1a2a0f6b7c7c.png",
+      "target": "bears-game-special",
+      "bg": "orange"
+    },
+    {
+      "eyebrow": "Cauliflower Wings",
+      "title": "Plant-Powered Crunch",
+      "text": "All the sauce, all the crunch — no bones about it. Cauliflower wings from 6 to 50.",
+      "button": "Order Now",
+      "image": "https://d1w7312wesee68.cloudfront.net/bM_DIizzUNqiJaVjDfk88zaqqH1aviI_tEs-Rtjw4_8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cf282c1b-3a62-4c23-8a5d-e6a38dd7aefe.png",
+      "target": "cauliflower-wings",
+      "bg": "black"
+    }
+  ],
+  "promos": [
+    {
+      "title": "Luciano Fried Pickles are here 🥒",
+      "text": "Crunchy, tangy, and dangerously snackable. Add 'em to any order.",
+      "button": "Order Now",
+      "image": "https://d1w7312wesee68.cloudfront.net/xAbfnmfZWjGQvyPoJIIfN9YWdks11bXrDQVOI7czuDk/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/7ae738dc-7bee-474d-b059-86335b892388.png",
+      "bg": "brown",
+      "target": "appetizers"
+    },
+    {
+      "title": "Meet the Bugsy Burger",
+      "text": "A smash-style burger built for big appetites. Add cheese or bacon and make it legendary.",
+      "button": "Order Now",
+      "image": "https://d1w7312wesee68.cloudfront.net/Gx0tLWdm-YLezSnQCKmzI4KNthbiWBPo2OaIyv6VvI8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/31cec222-b45c-4196-b9b4-50d969884477.png",
+      "bg": "orange",
+      "target": "burger-sandwiches"
+    },
+    {
+      "title": "Load Up 🤤",
+      "text": "Loaded Sriracha Fries and Tots — piled high and sauced right.",
+      "button": "Order Now",
+      "image": "https://d1w7312wesee68.cloudfront.net/6M-ToqDcQsZIk8e8Pczc2zyZ0gUdBKq0zJLnoICNXK8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cdbe0f7e-261a-4054-a77f-3ec2f10258a2.png",
+      "bg": "black",
+      "target": "appetizers"
+    },
+    {
+      "title": "Save Room for Cannoli",
+      "text": "Chocolate chip cream, caramel, or Oreo. The perfect finish.",
+      "button": "Order Now",
+      "image": "https://d1w7312wesee68.cloudfront.net/Zcr4CTtBYfwqS3KvYXTlAl9zvlollXDH53NpeLjY1e4/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b2d40a31-c98a-4d8e-9b8a-66bc9b3cfdd4.png",
+      "bg": "brown",
+      "target": "dessert"
+    }
+  ],
+  "pickupBand": {
+    "eyebrow": "Hungry yet?",
+    "title": "Order Now for Pickup",
+    "button": "Order Now"
+  },
+  "menu": [
+    {
+      "id": "wings",
+      "name": "Wings",
+      "note": "Choose your flavor and dip in the notes.",
+      "items": [
+        {
+          "id": "wings",
+          "name": "Bone-In Wings",
+          "desc": "Classic crispy bone-in wings, tossed in your choice of sauce. Pick 6 up to 50.",
+          "price": 12.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/_W4Nu88Gj48axY03N8S48z091O7x9q6Kabs834ihPOY/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/8d51e84c-62a0-416f-9431-75b5b9caa635.png",
+          "featured": true,
+          "soldOut": false,
+          "pickFlavor": true,
+          "sizeLabel": "How many?",
+          "sizes": [
+            {
+              "label": "6 pieces",
+              "price": 12.99
+            },
+            {
+              "label": "12 pieces",
+              "price": 21.99
+            },
+            {
+              "label": "18 pieces",
+              "price": 29.99
+            },
+            {
+              "label": "24 pieces",
+              "price": 39.99
+            },
+            {
+              "label": "36 pieces",
+              "price": 49.99
+            },
+            {
+              "label": "50 pieces (6 dips, 5 flavors)",
+              "price": 69.99
+            }
+          ]
+        },
+        {
+          "id": "wings-flats-drums",
+          "name": "All Flats or All Drums",
+          "desc": "Make it all flats or all drums — note which in the instructions.",
+          "price": 5.0,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Choose",
+          "sizes": [
+            {
+              "label": "All Flats",
+              "price": 5.0
+            },
+            {
+              "label": "All Drums",
+              "price": 5.0
+            }
+          ]
+        },
+        {
+          "id": "wings-extra-dip",
+          "name": "Extra Dipping Sauce",
+          "desc": "",
+          "price": 1.5,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "wings-celery",
+          "name": "Celery & Carrots",
+          "desc": "",
+          "price": 1.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "id": "cauliflower-wings",
+      "name": "Cauliflower Wings",
+      "note": "",
+      "items": [
+        {
+          "id": "cauli",
+          "name": "Cauliflower Wings",
+          "desc": "Crispy battered cauliflower, sauced just like our wings. Pick 6 up to 50.",
+          "price": 11.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/bM_DIizzUNqiJaVjDfk88zaqqH1aviI_tEs-Rtjw4_8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cf282c1b-3a62-4c23-8a5d-e6a38dd7aefe.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": true,
+          "sizeLabel": "How many?",
+          "sizes": [
+            {
+              "label": "6 pieces",
+              "price": 11.99
+            },
+            {
+              "label": "12 pieces",
+              "price": 15.99
+            },
+            {
+              "label": "18 pieces",
+              "price": 22.99
+            },
+            {
+              "label": "24 pieces",
+              "price": 29.99
+            },
+            {
+              "label": "36 pieces",
+              "price": 37.99
+            },
+            {
+              "label": "50 pieces (6 dips, 5 flavors)",
+              "price": 52.99
+            }
+          ]
+        },
+        {
+          "id": "cauli-extra-dip",
+          "name": "Extra Dipping Sauce",
+          "desc": "",
+          "price": 1.5,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "cauli-celery",
+          "name": "Celery & Carrots",
+          "desc": "",
+          "price": 1.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "id": "boneless-wings",
+      "name": "Boneless Wings",
+      "note": "",
+      "items": [
+        {
+          "id": "boneless",
+          "name": "Boneless Wings",
+          "desc": "All-white-meat boneless bites, tossed in your favorite sauce. Pick 6 up to 50.",
+          "price": 11.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/b4-SBiraFCT23irBBwrtugWzU9RRWTgQYQkxWNygcNI/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/593d6416-5727-4fa6-9f11-bd02fa281f68.png",
+          "featured": true,
+          "soldOut": false,
+          "pickFlavor": true,
+          "sizeLabel": "How many?",
+          "sizes": [
+            {
+              "label": "6 pieces",
+              "price": 11.99
+            },
+            {
+              "label": "12 pieces",
+              "price": 20.99
+            },
+            {
+              "label": "18 pieces",
+              "price": 27.99
+            },
+            {
+              "label": "24 pieces",
+              "price": 37.99
+            },
+            {
+              "label": "36 pieces",
+              "price": 47.99
+            },
+            {
+              "label": "50 pieces (6 dips, 5 flavors)",
+              "price": 67.99
+            }
+          ]
+        },
+        {
+          "id": "boneless-extra-dip",
+          "name": "Extra Dipping Sauce",
+          "desc": "",
+          "price": 0.5,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "boneless-celery",
+          "name": "Celery & Carrots",
+          "desc": "",
+          "price": 1.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "id": "appetizers",
+      "name": "Appetizers",
+      "note": "",
+      "items": [
+        {
+          "id": "luciano-fried-pickles",
+          "name": "Luciano Fried Pickles",
+          "desc": "",
+          "price": 9.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/xAbfnmfZWjGQvyPoJIIfN9YWdks11bXrDQVOI7czuDk/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/7ae738dc-7bee-474d-b059-86335b892388.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "onion-rings",
+          "name": "Onion Rings",
+          "desc": "",
+          "price": 8.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/0yyA68vISQkoniv38S3DGn81fZ5KIB2mIkBj9r1wx20/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/e7ebcdb9-21af-4c33-8084-8f634d19c006.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "gooey-cheese-sticks-5",
+          "name": "Gooey Cheese Sticks (5)",
+          "desc": "",
+          "price": 8.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/4MEPAglc1ibVmBdbXn3V-69iajy68RPUAquPkYKa1QM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/579125a6-10f4-4590-8f27-4282d5e1ab45.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "chicken-tenders-with-fries-4",
+          "name": "Chicken Tenders with Fries (4)",
+          "desc": "",
+          "price": 13.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "al-s-cheese-fries",
+          "name": "Al's Cheese Fries",
+          "desc": "",
+          "price": 9.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/ieJ_Suz9bvx4hEtR_Aayx5gK2mgEmzc7Jq9e3wDa5mo/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/9761406f-4645-49b6-89c3-d5dfa691a772.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "loaded-sriracha-fries",
+          "name": "Loaded Sriracha Fries",
+          "desc": "",
+          "price": 14.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/6M-ToqDcQsZIk8e8Pczc2zyZ0gUdBKq0zJLnoICNXK8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cdbe0f7e-261a-4054-a77f-3ec2f10258a2.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "loaded-sriracha-tater-tots",
+          "name": "Loaded Sriracha Tater Tots",
+          "desc": "",
+          "price": 15.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "large-french-fries",
+          "name": "Large French Fries",
+          "desc": "",
+          "price": 6.99,
+          "image": "",
+          "featured": true,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "sweet-potato-fries",
+          "name": "Sweet Potato Fries",
+          "desc": "",
+          "price": 6.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/iaQWbbuynRtbI968uNFGaaOVf2PkblcdamqwwrMLSlA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/859811d0-5e65-4e4e-9c57-8293eb9535df.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "tater-tots",
+          "name": "Tater Tots",
+          "desc": "",
+          "price": 7.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/ZcPiOGWq0lVZ_zics1TdleAbCoFhqmqzOjRgKbj2gCU/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/2b7d6ca4-9b3a-46ed-afb2-84d3ff059a91.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "side-of-cheese",
+          "name": "Side of Cheese",
+          "desc": "",
+          "price": 1.5,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "pizza-puff-with-fries",
+          "name": "Pizza Puff with Fries",
+          "desc": "A Chicago classic, served with fries.",
+          "price": 13.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Filling",
+          "sizes": [
+            {
+              "label": "Beef",
+              "price": 13.99
+            },
+            {
+              "label": "Spinach",
+              "price": 13.99
+            }
+          ]
+        },
+        {
+          "id": "mac-cheese-bites-5",
+          "name": "Mac & Cheese Bites (5)",
+          "desc": "",
+          "price": 9.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Style",
+          "sizes": [
+            {
+              "label": "Plain",
+              "price": 9.99
+            },
+            {
+              "label": "Buffalo",
+              "price": 10.99
+            }
+          ]
+        },
+        {
+          "id": "jalape-o-poppers-cream-cheese-6",
+          "name": "Jalapeño Poppers / Cream Cheese (6)",
+          "desc": "",
+          "price": 9.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "id": "platters",
+      "name": "Platters",
+      "note": "",
+      "items": [
+        {
+          "id": "rat-pack-platter",
+          "name": "Rat Pack Platter",
+          "desc": "",
+          "price": 49.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "soprano-s-boneless-wings-platter",
+          "name": "Soprano's Boneless Wings Platter",
+          "desc": "",
+          "price": 52.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "id": "chicken-sandwiches",
+      "name": "Chicken Sandwiches",
+      "note": "",
+      "items": [
+        {
+          "id": "the-don",
+          "name": "The Don",
+          "desc": "",
+          "price": 14.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "breaded-chicken-sandwich",
+          "name": "Breaded Chicken Sandwich",
+          "desc": "",
+          "price": 13.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "uncle-junior-chicken-cheesesteak",
+          "name": "Uncle Junior Chicken Cheesesteak",
+          "desc": "",
+          "price": 14.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/fqhMFfXQbKuXuSVYXxgopMwmu9yDd_Kvg7ITeqp969A/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cbdb2b0b-8bbb-4ba5-bc59-3f1613fb2edd.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "id": "burger-sandwiches",
+      "name": "Burger Sandwiches",
+      "note": "",
+      "items": [
+        {
+          "id": "bugsy-burger",
+          "name": "Bugsy Burger",
+          "desc": "",
+          "price": 13.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/Gx0tLWdm-YLezSnQCKmzI4KNthbiWBPo2OaIyv6VvI8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/31cec222-b45c-4196-b9b4-50d969884477.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "paulie-s-philly-cheese-steak",
+          "name": "Paulie's Philly Cheese Steak",
+          "desc": "",
+          "price": 14.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "smash-burger",
+          "name": "Smash Burger",
+          "desc": "",
+          "price": 13.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "burger-add-on",
+          "name": "Burger Add-On",
+          "desc": "Extra cheese or bacon.",
+          "price": 1.75,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Add-on",
+          "sizes": [
+            {
+              "label": "Extra Cheese",
+              "price": 1.75
+            },
+            {
+              "label": "Add Bacon",
+              "price": 1.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dessert",
+      "name": "Dessert",
+      "note": "",
+      "items": [
+        {
+          "id": "cannoli-chocolate-chip-cream",
+          "name": "Cannoli Chocolate Chip Cream",
+          "desc": "",
+          "price": 5.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/Zcr4CTtBYfwqS3KvYXTlAl9zvlollXDH53NpeLjY1e4/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b2d40a31-c98a-4d8e-9b8a-66bc9b3cfdd4.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "caramel-cannoli",
+          "name": "Caramel Cannoli",
+          "desc": "",
+          "price": 6.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "oreo-chocolate-chip-cannoli",
+          "name": "Oreo Chocolate Chip Cannoli",
+          "desc": "",
+          "price": 6.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/2iUEF7CdqU-fjWtzdpBgb5zUsnYHsIvrvHWhIzEHtKM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b645c132-7a1e-4f68-a249-ded638d33328.png",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "id": "lunch-special",
+      "name": "Lunch Special",
+      "note": "NEW — each combo includes fries, 1 sauce, 1 dip, and a drink (no refills).",
+      "items": [
+        {
+          "id": "6pc-lunch-combo",
+          "name": "6PC Lunch Combo",
+          "desc": "Includes fries, 1 sauce, 1 dip, and a drink (no refills).",
+          "price": 10.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/Tpo3RwKM57pscLww8jMwmKqHNDa8CqXad-hqcg2yFsg/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/432dd32f-4581-4740-ad43-abf2d886237b.jpg",
+          "featured": false,
+          "soldOut": true,
+          "pickFlavor": true,
+          "sizeLabel": "Style",
+          "sizes": [
+            {
+              "label": "Bone-In",
+              "price": 14.99
+            },
+            {
+              "label": "Boneless",
+              "price": 10.99
+            },
+            {
+              "label": "Mix & Match",
+              "price": 14.99
+            }
+          ]
+        },
+        {
+          "id": "10pc-lunch-combo",
+          "name": "10PC Lunch Combo",
+          "desc": "Includes fries, 1 sauce, 1 dip, and a drink (no refills).",
+          "price": 13.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/ZcWOkKrDDy2bhfX03KIKa07CGWdYUAAgyGF1AuZ33RA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/30c608af-42b0-4b32-9485-9a320a0ffdcb.jpg",
+          "featured": false,
+          "soldOut": true,
+          "pickFlavor": true,
+          "sizeLabel": "Style",
+          "sizes": [
+            {
+              "label": "Bone-In",
+              "price": 16.99
+            },
+            {
+              "label": "Boneless",
+              "price": 13.99
+            },
+            {
+              "label": "Mix & Match",
+              "price": 16.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bears-game-special",
+      "name": "Bears Game Special",
+      "note": "",
+      "items": [
+        {
+          "id": "bears-game-special",
+          "name": "Bears Game Special",
+          "desc": "40 wings, 8 dips (ranch or blue cheese), and a half tray of fries.",
+          "price": 54.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "pickFlavor": true,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    }
+  ],
+  "about": {
+    "title": "Wings Done the Badabing Way",
+    "text": "We're a neighborhood wing joint in Uptown Chicago serving bone-in, boneless, and cauliflower wings, loaded fries, sandwiches, and cannoli. Everything is cooked to order — fresh, hot, and sauced how you like it.",
+    "image": "https://d1w7312wesee68.cloudfront.net/Vi-2CNmJcmSs11sFqAVCQo7Ngo4bVPpaapElScd_7M0/ext:webp/quality:85/c:1440:759:ce:0:69/plain/s3://toast-sites-resources-prod/restaurantImages/911dead9-b869-4b96-9a0d-a0cffdafa7c9/db29279f-89ce-4980-b2e1-cefb286192f3-2"
+  },
+  "location": {
+    "address": "4754 North Clark Street",
+    "city": "Chicago, IL 60640",
+    "phone": "(773) 654-3912",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=4754+N+Clark+St+Chicago+IL+60640",
+    "hours": [
+      {
+        "day": "Monday",
+        "time": "Closed"
+      },
+      {
+        "day": "Tuesday",
+        "time": "Closed"
+      },
+      {
+        "day": "Wednesday",
+        "time": "From 11:30 AM"
+      },
+      {
+        "day": "Thursday",
+        "time": "From 11:30 AM"
+      },
+      {
+        "day": "Friday",
+        "time": "From 11:30 AM"
+      },
+      {
+        "day": "Saturday",
+        "time": "From 11:30 AM"
+      },
+      {
+        "day": "Sunday",
+        "time": "From 11:30 AM"
+      }
+    ]
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/BadaBingWings/",
+    "instagram": "https://www.instagram.com/badabingwingszone/",
+    "tiktok": "https://www.tiktok.com/discover/badabing-wings"
+  }
+}
