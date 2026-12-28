@@ -7,12 +7,12 @@
 <title>Badabing Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--black:#0e0a08;--ink:#17110d;--panel:#211812;--brown:#3a2216;--orange:#ff6b1a;--cream:#fbf1e6;--muted:#b9a698;--line:rgba(255,255,255,.12);--red:#e2553f}
+:root{--black:#0a0403;--ink:#140605;--panel:#22100b;--brown:#2e0b05;--orange:#ee8a0f;--cream:#fbf0dc;--muted:#c2a993;--line:rgba(255,255,255,.12);--red:#e2553f}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--black);color:var(--cream);font-size:15px;line-height:1.5}
 button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
 h1,h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:400}
-.btn{background:var(--orange);color:#fff;font-weight:800;padding:.6em 1.2em;border-radius:999px;font-size:.9rem}
+.btn{background:var(--orange);color:#1b0001;font-weight:800;padding:.6em 1.2em;border-radius:999px;font-size:.9rem}
 .btn:hover{filter:brightness(1.1)}
 .btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--cream)}
 .btn.sec:hover{border-color:var(--orange)}
@@ -37,7 +37,7 @@ aside{background:var(--ink);border-right:1px solid var(--line);padding:1.5rem 1r
 aside h1{font-size:1.6rem;color:var(--orange);padding:0 .6rem .8rem}
 aside button.tab{text-align:left;padding:.7rem .9rem;border-radius:10px;font-weight:700;color:var(--muted)}
 aside button.tab:hover{background:var(--panel);color:var(--cream)}
-aside button.tab.on{background:var(--orange);color:#fff}
+aside button.tab.on{background:var(--orange);color:#1b0001}
 aside .spacer{flex:1}
 main{padding:0 0 6rem}
 .topbar{position:sticky;top:0;z-index:10;background:rgba(14,10,8,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
@@ -56,7 +56,8 @@ main{padding:0 0 6rem}
 .ihead{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 .ihead strong{flex:1;font-size:1rem}
 .sizes{display:grid;gap:.5rem}
-.sizes .sz{display:grid;grid-template-columns:1fr 120px auto;gap:.5rem}
+.sizes .sz{display:grid;grid-template-columns:1fr 110px 90px 90px auto;gap:.5rem;align-items:center}
+.sizes .szh{display:grid;grid-template-columns:1fr 110px 90px 90px auto;gap:.5rem;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .cat{border:1px solid var(--line);border-radius:16px;background:var(--ink)}
 .cat>summary{list-style:none;cursor:pointer;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem}
 .cat>summary::-webkit-details-marker{display:none}
@@ -65,9 +66,9 @@ main{padding:0 0 6rem}
 .cat .cbody{padding:0 1.4rem 1.4rem;display:grid;gap:1rem}
 .msg{padding:.8rem 1rem;border-radius:10px;font-size:.9rem}
 .msg.err{background:rgba(226,85,63,.15);border:1px solid rgba(226,85,63,.5)}
-.msg.ok{background:rgba(255,107,26,.12);border:1px solid rgba(255,107,26,.45)}
+.msg.ok{background:rgba(238,138,15,.12);border:1px solid rgba(238,138,15,.45)}
 .mv{display:flex;gap:.3rem}
-.toast{position:fixed;bottom:20px;right:20px;background:var(--orange);color:#fff;padding:.8rem 1.2rem;border-radius:12px;font-weight:700;transform:translateY(120px);transition:.25s;z-index:50;max-width:420px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--orange);color:#1b0001;padding:.8rem 1.2rem;border-radius:12px;font-weight:700;transform:translateY(120px);transition:.25s;z-index:50;max-width:420px}
 .toast.on{transform:none}.toast.err{background:var(--red)}
 @media(max-width:800px){#app.on{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}aside h1,aside .spacer{display:none}.imgf{grid-template-columns:1fr}}
 </style>
@@ -173,10 +174,12 @@ const TABS={
         <div class="row">${txt(P+".name","Item name")}${(it.sizes&&it.sizes.length)?`<label class="f">Price<input disabled value="Set by sizes below"></label>`:num(P+".price","Price ($)")}</div>
         ${area(P+".desc","Description",2)}
         ${imgF(P+".image","Photo")}
-        <div style="display:flex;gap:1.5rem;flex-wrap:wrap">${chk(P+".soldOut","Out of stock")}${chk(P+".featured","Show in Fan Favorites")}${chk(P+".pickFlavor","Ask for flavor")}</div>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap">${chk(P+".soldOut","Out of stock")}${chk(P+".featured","Show in Fan Favorites")}</div>
         <div class="sizes"><label class="f">Size / option choices <span class="hint">e.g. 6 pieces, 12 pieces… The site shows "from" the lowest price.</span></label>
           ${(it.sizes&&it.sizes.length)?txt(P+".sizeLabel","Choice heading shown to customers"):""}
-          ${(it.sizes||[]).map((z,zi)=>`<div class="sz"><input data-p="${P}.sizes.${zi}.label" value="${esc(z.label)}" placeholder="Label"><input type="number" step="0.01" min="0" data-num="1" data-p="${P}.sizes.${zi}.price" value="${esc(z.price)}"><button class="btn sm danger" data-del="${P}.sizes" data-i="${zi}">✕</button></div>`).join("")}
+          ${(it.sizes&&it.sizes.length)?`<div class="szh"><span>Label</span><span>Price $</span><span>Sauces</span><span>Dips</span><span></span></div>`:""}
+          ${(it.sizes||[]).map((z,zi)=>`<div class="sz"><input data-p="${P}.sizes.${zi}.label" value="${esc(z.label)}" placeholder="Label"><input type="number" step="0.01" min="0" data-num="1" data-p="${P}.sizes.${zi}.price" value="${esc(z.price)}"><input type="number" step="1" min="0" data-num="1" data-p="${P}.sizes.${zi}.sauces" value="${esc(z.sauces||0)}" title="How many sauces/rubs customers can pick"><input type="number" step="1" min="0" data-num="1" data-p="${P}.sizes.${zi}.dips" value="${esc(z.dips||0)}" title="How many dips customers can pick"><button class="btn sm danger" data-del="${P}.sizes" data-i="${zi}">✕</button></div>`).join("")}
+          ${(it.sizes&&it.sizes.length)?"":`<div class="row">${num(P+".sauces","Sauces customers can pick","0 = no sauce choice")}${num(P+".dips","Dips customers can pick","0 = no dip choice")}</div>`}
           <div><button class="btn sm sec" data-addsize="${P}">+ Add size/option</button></div></div>
       </div>`}).join("")}
       <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn" data-additem="${ci}">+ Add item</button></div>
@@ -189,7 +192,7 @@ const TABS={
       <div class="row">${txt(`hero.${i}.eyebrow`,"Small script text")}${txt(`hero.${i}.title`,"Big headline")}</div>
       ${area(`hero.${i}.text`,"Text",2)}
       <div class="row">${txt(`hero.${i}.button`,"Button text")}${catSel(`hero.${i}.target`)}${sel(`hero.${i}.bg`,"Background",[["brown","Brown"],["orange","Orange"],["black","Black"]])}</div>
-      ${imgF(`hero.${i}.image`,"Photo (shown in a circle)")}</div>`).join("")}</div>
+      ${imgF(`hero.${i}.image`,"Photo (shown large on the right, 5:4 shape works best)")}</div>`).join("")}</div>
    <div class="panel"><h3>Promo blocks <button class="btn sm" data-addpromo>+ Add promo</button></h3>
     ${C.promos.map((p,i)=>`<div class="item"><div class="ihead"><strong>${esc(p.title)}</strong>${mv("promos",i,C.promos.length)}</div>
       <div class="row">${txt(`promos.${i}.title`,"Headline")}${txt(`promos.${i}.button`,"Button text")}</div>
@@ -210,14 +213,16 @@ const TABS={
     ${txt("settings.orderNotice","Notice shown above the menu","e.g. Only accepting scheduled orders. Leave blank to hide.")}
     <div class="row">${num("settings.deliveryFee","Delivery fee ($)")}${num("settings.taxRate","Sales tax rate (%)","Confirm your exact restaurant tax rate.")}</div>
     ${txt("settings.deliveryNote","Delivery note shown in the bag")}
-    <label class="f">Sauce flavors <span class="hint">One per line. Items marked "Ask for flavor" show this list as a dropdown. Leave empty to let customers type it in the notes.</span>
-      <textarea id="flavors" rows="5">${esc((C.settings.flavors||[]).join("\n"))}</textarea></label></div>
+    <label class="f">Tossing sauces &amp; rubs <span class="hint">One per line. How many a customer can pick is set per size on the Menu tab (the "Sauces" number).</span>
+      <textarea id="flavors" rows="10">${esc((C.settings.flavors||[]).join("\n"))}</textarea></label>
+    <label class="f">Dipping sauces <span class="hint">One per line. How many a customer can pick is set per size on the Menu tab (the "Dips" number).</span>
+      <textarea id="dips" rows="5">${esc((C.settings.dips||[]).join("\n"))}</textarea></label></div>
    <div class="panel"><h3>Square payments</h3>
     ${txt("settings.checkoutEndpoint","Checkout service URL","The address of your Square checkout worker, e.g. https://badabing-checkout.yourname.workers.dev — see the setup guide. Until this is filled in, customers are asked to call to order.")}
     <p class="hint">Your Square access token is <b>never</b> stored here — it lives only in the checkout worker's secret settings.</p></div>`;
  },
  general(){
-  return `<div class="panel"><h3>Brand</h3><div class="row">${txt("settings.name","Restaurant name")}${txt("settings.shortName","Logo word (used when no logo image)")}</div>
+  return `<div class="panel"><h3>Brand</h3><div class="row">${txt("settings.name","Restaurant name")}${txt("settings.shortName","Logo word (shown before WINGS ZONE)")}</div>
     ${txt("settings.tagline","Tagline")}${txt("settings.announcement","Top orange announcement bar","Leave blank to hide.")}${imgF("settings.logo","Logo image (optional, transparent PNG works best)")}</div>
    <div class="panel"><h3>Social links</h3><div class="row">${txt("social.facebook","Facebook")}${txt("social.instagram","Instagram")}${txt("social.tiktok","TikTok")}</div></div>`;
  }
@@ -236,7 +241,7 @@ function render(){
 /* ---------- events ---------- */
 document.addEventListener("input",e=>{
   const el=e.target;
-  if(el.id==="flavors"){C.settings.flavors=el.value.split("\n").map(s=>s.trim()).filter(Boolean);markDirty();return}
+  if(el.id==="flavors"||el.id==="dips"){C.settings[el.id]=el.value.split("\n").map(s=>s.trim()).filter(Boolean);markDirty();return}
   const p=el.dataset.p; if(!p) return;
   let v=el.dataset.bool?el.checked:el.dataset.num?(el.value===""?0:Math.round(parseFloat(el.value)*100)/100):el.value;
   set(p,v);
@@ -250,8 +255,8 @@ document.addEventListener("click",e=>{
   if(b.dataset.tab){tab=b.dataset.tab;render();scrollTo(0,0);return}
   if(b.dataset.mv){const a=get(b.dataset.mv),i=+b.dataset.i,j=i+ +b.dataset.d;[a[i],a[j]]=[a[j],a[i]];if(b.dataset.mv==="menu"){openCats.clear()}markDirty();render();return}
   if(b.dataset.del){const a=get(b.dataset.del),i=+b.dataset.i;const what=b.dataset.del==="menu"?`the whole "${a[i].name}" category and its items`:(a[i].name||a[i].title||a[i].label||"this");if(!confirm(`Delete ${what}?`))return;a.splice(i,1);if(b.dataset.del==="menu")openCats.clear();markDirty();render();return}
-  if(b.dataset.additem){const c=C.menu[+b.dataset.additem];const ids=new Set(C.menu.flatMap(c=>c.items.map(i=>i.id)));let id="item-"+Date.now().toString(36);while(ids.has(id))id+="x";c.items.push({id,name:"New item",desc:"",price:0,image:"",featured:false,soldOut:false,pickFlavor:false,sizeLabel:"Size",sizes:[]});markDirty();render();return}
-  if(b.dataset.addsize){const it=get(b.dataset.addsize);it.sizes=it.sizes||[];it.sizes.push({label:"",price:it.price||0});markDirty();render();return}
+  if(b.dataset.additem){const c=C.menu[+b.dataset.additem];const ids=new Set(C.menu.flatMap(c=>c.items.map(i=>i.id)));let id="item-"+Date.now().toString(36);while(ids.has(id))id+="x";c.items.push({id,name:"New item",desc:"",price:0,image:"",featured:false,soldOut:false,sauces:0,dips:0,sizeLabel:"Size",sizes:[]});markDirty();render();return}
+  if(b.dataset.addsize){const it=get(b.dataset.addsize);it.sizes=it.sizes||[];it.sizes.push({label:"",price:it.price||0,sauces:0,dips:0});markDirty();render();return}
   if(b.id==="addCat"){const name=prompt("New category name?");if(!name)return;let id=slug(name);while(C.menu.some(c=>c.id===id))id+="-2";C.menu.push({id,name,note:"",items:[]});openCats.add(C.menu.length-1);markDirty();render();return}
   if(b.hasAttribute("data-addhero")){C.hero.push({eyebrow:"",title:"New slide",text:"",button:"Order Now",image:"",target:"",bg:"brown"});markDirty();render();return}
   if(b.hasAttribute("data-addpromo")){C.promos.push({title:"New promo",text:"",button:"Order Now",image:"",bg:"brown",target:""});markDirty();render();return}

@@ -2,8 +2,8 @@
   "settings": {
     "name": "Badabing Wings Zone",
     "shortName": "BADABING",
-    "tagline": "Best chicken wings in town!",
-    "logo": "",
+    "tagline": "Enjoy our Famous Wings You'll Never Fughettabout at Badabing Wings Zone!!!",
+    "logo": "images/logo.png",
     "announcement": "🔥 BEST CHICKEN WINGS IN TOWN! Order online for pickup or delivery.",
     "orderNotice": "Only accepting scheduled orders",
     "orderingEnabled": true,
@@ -15,13 +15,47 @@
     "taxRate": 11.75,
     "checkoutEndpoint": "",
     "currency": "USD",
-    "flavors": []
+    "flavors": [
+      "Gambino Buffalo Sauce",
+      "Barbeque",
+      "Honey Barbeque",
+      "Nashville",
+      "Teriyaki",
+      "Henny Wings Infused Barbeque",
+      "Al's Capone Sauce",
+      "Lombardo Mango Habanero",
+      "Dillinger's Garlic Parmesan",
+      "Godfather's Sweet n Spicy",
+      "Costello Korean Sauce",
+      "Plain",
+      "Honey Garlic",
+      "R.I.P.",
+      "Jerk Sauce Hot",
+      "Garlic Buffalo",
+      "Jack Daniel",
+      "St. Valentine",
+      "Baby Face Nelson",
+      "Cosa Nostra Apple BBQ",
+      "La Fany",
+      "Raspberry Chipotle BBQ",
+      "Lemon Pepper Rub",
+      "Jerk Mild Rub",
+      "Jerk Hot Rub",
+      "Apple Dry Rub"
+    ],
+    "dips": [
+      "Ranch",
+      "Jalapeño Ranch",
+      "Blue Cheese",
+      "Bing Secret Sauce",
+      "Honey Mustard"
+    ]
   },
   "hero": [
     {
-      "eyebrow": "Chicago's Wing Spot",
-      "title": "The Wings Everybody's Talkin' About",
-      "text": "Crispy, saucy, and made to order on North Clark Street. Bone-in, boneless, or cauliflower — pick your size and get in here.",
+      "eyebrow": "",
+      "title": "Enjoy our Famous Wings You'll Never Fughettabout at Badabing Wings Zone!!!",
+      "text": "Best Wings in Uptown Chicago, IL",
       "button": "Order Now",
       "image": "https://d1w7312wesee68.cloudfront.net/Vi-2CNmJcmSs11sFqAVCQo7Ngo4bVPpaapElScd_7M0/ext:webp/quality:85/c:1440:759:ce:0:69/plain/s3://toast-sites-resources-prod/restaurantImages/911dead9-b869-4b96-9a0d-a0cffdafa7c9/db29279f-89ce-4980-b2e1-cefb286192f3-2",
       "target": "wings",
@@ -89,7 +123,7 @@
     {
       "id": "wings",
       "name": "Wings",
-      "note": "Choose your flavor and dip in the notes.",
+      "note": "",
       "items": [
         {
           "id": "wings",
@@ -99,32 +133,43 @@
           "image": "https://d1w7312wesee68.cloudfront.net/_W4Nu88Gj48axY03N8S48z091O7x9q6Kabs834ihPOY/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/8d51e84c-62a0-416f-9431-75b5b9caa635.png",
           "featured": true,
           "soldOut": false,
-          "pickFlavor": true,
           "sizeLabel": "How many?",
           "sizes": [
             {
               "label": "6 pieces",
-              "price": 12.99
+              "price": 12.99,
+              "sauces": 1,
+              "dips": 1
             },
             {
               "label": "12 pieces",
-              "price": 21.99
+              "price": 21.99,
+              "sauces": 2,
+              "dips": 2
             },
             {
               "label": "18 pieces",
-              "price": 29.99
+              "price": 29.99,
+              "sauces": 3,
+              "dips": 3
             },
             {
               "label": "24 pieces",
-              "price": 39.99
+              "price": 39.99,
+              "sauces": 4,
+              "dips": 4
             },
             {
               "label": "36 pieces",
-              "price": 49.99
+              "price": 49.99,
+              "sauces": 4,
+              "dips": 6
             },
             {
               "label": "50 pieces (6 dips, 5 flavors)",
-              "price": 69.99
+              "price": 69.99,
+              "sauces": 5,
+              "dips": 6
             }
           ]
         },
@@ -136,7 +181,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Choose",
           "sizes": [
             {
@@ -157,7 +201,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -169,7 +212,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         }
@@ -188,7 +230,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/bM_DIizzUNqiJaVjDfk88zaqqH1aviI_tEs-Rtjw4_8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cf282c1b-3a62-4c23-8a5d-e6a38dd7aefe.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": true,
           "sizeLabel": "How many?",
           "sizes": [
             {
@@ -225,7 +266,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -237,7 +277,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         }
@@ -256,7 +295,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/b4-SBiraFCT23irBBwrtugWzU9RRWTgQYQkxWNygcNI/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/593d6416-5727-4fa6-9f11-bd02fa281f68.png",
           "featured": true,
           "soldOut": false,
-          "pickFlavor": true,
           "sizeLabel": "How many?",
           "sizes": [
             {
@@ -293,7 +331,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -305,7 +342,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         }
@@ -324,7 +360,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/xAbfnmfZWjGQvyPoJIIfN9YWdks11bXrDQVOI7czuDk/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/7ae738dc-7bee-474d-b059-86335b892388.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -336,7 +371,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/0yyA68vISQkoniv38S3DGn81fZ5KIB2mIkBj9r1wx20/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/e7ebcdb9-21af-4c33-8084-8f634d19c006.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -348,7 +382,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/4MEPAglc1ibVmBdbXn3V-69iajy68RPUAquPkYKa1QM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/579125a6-10f4-4590-8f27-4282d5e1ab45.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -360,7 +393,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -372,7 +404,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/ieJ_Suz9bvx4hEtR_Aayx5gK2mgEmzc7Jq9e3wDa5mo/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/9761406f-4645-49b6-89c3-d5dfa691a772.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -384,7 +415,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/6M-ToqDcQsZIk8e8Pczc2zyZ0gUdBKq0zJLnoICNXK8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cdbe0f7e-261a-4054-a77f-3ec2f10258a2.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -396,7 +426,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -408,7 +437,6 @@
           "image": "",
           "featured": true,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -420,7 +448,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/iaQWbbuynRtbI968uNFGaaOVf2PkblcdamqwwrMLSlA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/859811d0-5e65-4e4e-9c57-8293eb9535df.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -432,7 +459,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/ZcPiOGWq0lVZ_zics1TdleAbCoFhqmqzOjRgKbj2gCU/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/2b7d6ca4-9b3a-46ed-afb2-84d3ff059a91.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -444,7 +470,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -456,7 +481,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Filling",
           "sizes": [
             {
@@ -477,7 +501,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Style",
           "sizes": [
             {
@@ -498,7 +521,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         }
@@ -517,7 +539,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -529,7 +550,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         }
@@ -548,7 +568,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -560,7 +579,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -572,7 +590,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/fqhMFfXQbKuXuSVYXxgopMwmu9yDd_Kvg7ITeqp969A/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cbdb2b0b-8bbb-4ba5-bc59-3f1613fb2edd.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         }
@@ -591,7 +608,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/Gx0tLWdm-YLezSnQCKmzI4KNthbiWBPo2OaIyv6VvI8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/31cec222-b45c-4196-b9b4-50d969884477.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -603,7 +619,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -615,7 +630,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -627,7 +641,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Add-on",
           "sizes": [
             {
@@ -655,7 +668,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/Zcr4CTtBYfwqS3KvYXTlAl9zvlollXDH53NpeLjY1e4/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b2d40a31-c98a-4d8e-9b8a-66bc9b3cfdd4.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -667,7 +679,6 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         },
@@ -679,7 +690,6 @@
           "image": "https://d1w7312wesee68.cloudfront.net/2iUEF7CdqU-fjWtzdpBgb5zUsnYHsIvrvHWhIzEHtKM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b645c132-7a1e-4f68-a249-ded638d33328.png",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": false,
           "sizeLabel": "Size",
           "sizes": []
         }
@@ -698,20 +708,25 @@
           "image": "https://d1w7312wesee68.cloudfront.net/Tpo3RwKM57pscLww8jMwmKqHNDa8CqXad-hqcg2yFsg/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/432dd32f-4581-4740-ad43-abf2d886237b.jpg",
           "featured": false,
           "soldOut": true,
-          "pickFlavor": true,
           "sizeLabel": "Style",
           "sizes": [
             {
               "label": "Bone-In",
-              "price": 14.99
+              "price": 14.99,
+              "sauces": 1,
+              "dips": 1
             },
             {
               "label": "Boneless",
-              "price": 10.99
+              "price": 10.99,
+              "sauces": 1,
+              "dips": 1
             },
             {
               "label": "Mix & Match",
-              "price": 14.99
+              "price": 14.99,
+              "sauces": 1,
+              "dips": 1
             }
           ]
         },
@@ -723,20 +738,25 @@
           "image": "https://d1w7312wesee68.cloudfront.net/ZcWOkKrDDy2bhfX03KIKa07CGWdYUAAgyGF1AuZ33RA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/30c608af-42b0-4b32-9485-9a320a0ffdcb.jpg",
           "featured": false,
           "soldOut": true,
-          "pickFlavor": true,
           "sizeLabel": "Style",
           "sizes": [
             {
               "label": "Bone-In",
-              "price": 16.99
+              "price": 16.99,
+              "sauces": 1,
+              "dips": 1
             },
             {
               "label": "Boneless",
-              "price": 13.99
+              "price": 13.99,
+              "sauces": 1,
+              "dips": 1
             },
             {
               "label": "Mix & Match",
-              "price": 16.99
+              "price": 16.99,
+              "sauces": 1,
+              "dips": 1
             }
           ]
         }
@@ -755,9 +775,10 @@
           "image": "",
           "featured": false,
           "soldOut": false,
-          "pickFlavor": true,
           "sizeLabel": "Size",
-          "sizes": []
+          "sizes": [],
+          "sauces": 4,
+          "dips": 8
         }
       ]
     }
