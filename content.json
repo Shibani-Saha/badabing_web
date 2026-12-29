@@ -62,15 +62,6 @@
       "bg": "brown"
     },
     {
-      "eyebrow": "Game Day",
-      "title": "Bears Game Special",
-      "text": "40 wings, 8 dips (ranch or blue cheese), and a half tray of fries. Feed the whole squad for $54.99.",
-      "button": "Order Now",
-      "image": "https://d1w7312wesee68.cloudfront.net/4sn4VBo3DqUHPVlA4cqK55d4tG0rk6s8U_wH-3RMHjM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/c30194ff-0952-43cb-9d8d-1a2a0f6b7c7c.png",
-      "target": "bears-game-special",
-      "bg": "orange"
-    },
-    {
       "eyebrow": "Cauliflower Wings",
       "title": "Plant-Powered Crunch",
       "text": "All the sauce, all the crunch — no bones about it. Cauliflower wings from 6 to 50.",
@@ -107,7 +98,7 @@
     },
     {
       "title": "Save Room for Cannoli",
-      "text": "Chocolate chip cream, caramel, or Oreo. The perfect finish.",
+      "text": "Chocolate chip cream or Oreo. The perfect finish.",
       "button": "Order Now",
       "image": "https://d1w7312wesee68.cloudfront.net/Zcr4CTtBYfwqS3KvYXTlAl9zvlollXDH53NpeLjY1e4/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b2d40a31-c98a-4d8e-9b8a-66bc9b3cfdd4.png",
       "bg": "brown",
@@ -129,7 +120,7 @@
           "id": "wings",
           "name": "Bone-In Wings",
           "desc": "Classic crispy bone-in wings, tossed in your choice of sauce. Pick 6 up to 50.",
-          "price": 12.99,
+          "price": 11.99,
           "image": "https://d1w7312wesee68.cloudfront.net/_W4Nu88Gj48axY03N8S48z091O7x9q6Kabs834ihPOY/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/8d51e84c-62a0-416f-9431-75b5b9caa635.png",
           "featured": true,
           "soldOut": false,
@@ -137,37 +128,37 @@
           "sizes": [
             {
               "label": "6 pieces",
-              "price": 12.99,
+              "price": 11.99,
               "sauces": 1,
               "dips": 1
             },
             {
               "label": "12 pieces",
-              "price": 21.99,
+              "price": 18.99,
               "sauces": 2,
               "dips": 2
             },
             {
               "label": "18 pieces",
-              "price": 29.99,
+              "price": 25.99,
               "sauces": 3,
               "dips": 3
             },
             {
               "label": "24 pieces",
-              "price": 39.99,
+              "price": 33.99,
               "sauces": 4,
               "dips": 4
             },
             {
               "label": "36 pieces",
-              "price": 49.99,
+              "price": 48.99,
               "sauces": 4,
               "dips": 6
             },
             {
               "label": "50 pieces (6 dips, 5 flavors)",
-              "price": 69.99,
+              "price": 59.99,
               "sauces": 5,
               "dips": 6
             }
@@ -177,7 +168,7 @@
           "id": "wings-flats-drums",
           "name": "All Flats or All Drums",
           "desc": "Make it all flats or all drums — note which in the instructions.",
-          "price": 5.0,
+          "price": 5,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -185,11 +176,11 @@
           "sizes": [
             {
               "label": "All Flats",
-              "price": 5.0
+              "price": 5
             },
             {
               "label": "All Drums",
-              "price": 5.0
+              "price": 5
             }
           ]
         },
@@ -226,7 +217,7 @@
           "id": "cauli",
           "name": "Cauliflower Wings",
           "desc": "Crispy battered cauliflower, sauced just like our wings. Pick 6 up to 50.",
-          "price": 11.99,
+          "price": 8.99,
           "image": "https://d1w7312wesee68.cloudfront.net/bM_DIizzUNqiJaVjDfk88zaqqH1aviI_tEs-Rtjw4_8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cf282c1b-3a62-4c23-8a5d-e6a38dd7aefe.png",
           "featured": false,
           "soldOut": false,
@@ -234,27 +225,27 @@
           "sizes": [
             {
               "label": "6 pieces",
-              "price": 11.99
+              "price": 8.99
             },
             {
               "label": "12 pieces",
-              "price": 15.99
+              "price": 11.99
             },
             {
               "label": "18 pieces",
-              "price": 22.99
+              "price": 14.99
             },
             {
               "label": "24 pieces",
-              "price": 29.99
+              "price": 17.99
             },
             {
               "label": "36 pieces",
-              "price": 37.99
+              "price": 23.99
             },
             {
               "label": "50 pieces (6 dips, 5 flavors)",
-              "price": 52.99
+              "price": 34.99
             }
           ]
         },
@@ -291,7 +282,7 @@
           "id": "boneless",
           "name": "Boneless Wings",
           "desc": "All-white-meat boneless bites, tossed in your favorite sauce. Pick 6 up to 50.",
-          "price": 11.99,
+          "price": 9.99,
           "image": "https://d1w7312wesee68.cloudfront.net/b4-SBiraFCT23irBBwrtugWzU9RRWTgQYQkxWNygcNI/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/593d6416-5727-4fa6-9f11-bd02fa281f68.png",
           "featured": true,
           "soldOut": false,
@@ -299,27 +290,27 @@
           "sizes": [
             {
               "label": "6 pieces",
-              "price": 11.99
+              "price": 9.99
             },
             {
               "label": "12 pieces",
-              "price": 20.99
+              "price": 14.99
             },
             {
               "label": "18 pieces",
-              "price": 27.99
+              "price": 19.99
             },
             {
               "label": "24 pieces",
-              "price": 37.99
+              "price": 24.99
             },
             {
               "label": "36 pieces",
-              "price": 47.99
+              "price": 35.99
             },
             {
               "label": "50 pieces (6 dips, 5 flavors)",
-              "price": 67.99
+              "price": 48.99
             }
           ]
         },
@@ -356,7 +347,7 @@
           "id": "luciano-fried-pickles",
           "name": "Luciano Fried Pickles",
           "desc": "",
-          "price": 9.99,
+          "price": 8.99,
           "image": "https://d1w7312wesee68.cloudfront.net/xAbfnmfZWjGQvyPoJIIfN9YWdks11bXrDQVOI7czuDk/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/7ae738dc-7bee-474d-b059-86335b892388.png",
           "featured": false,
           "soldOut": false,
@@ -367,7 +358,7 @@
           "id": "onion-rings",
           "name": "Onion Rings",
           "desc": "",
-          "price": 8.99,
+          "price": 7.99,
           "image": "https://d1w7312wesee68.cloudfront.net/0yyA68vISQkoniv38S3DGn81fZ5KIB2mIkBj9r1wx20/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/e7ebcdb9-21af-4c33-8084-8f634d19c006.png",
           "featured": false,
           "soldOut": false,
@@ -378,7 +369,7 @@
           "id": "gooey-cheese-sticks-5",
           "name": "Gooey Cheese Sticks (5)",
           "desc": "",
-          "price": 8.99,
+          "price": 7.99,
           "image": "https://d1w7312wesee68.cloudfront.net/4MEPAglc1ibVmBdbXn3V-69iajy68RPUAquPkYKa1QM/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/579125a6-10f4-4590-8f27-4282d5e1ab45.png",
           "featured": false,
           "soldOut": false,
@@ -389,7 +380,7 @@
           "id": "chicken-tenders-with-fries-4",
           "name": "Chicken Tenders with Fries (4)",
           "desc": "",
-          "price": 13.99,
+          "price": 11.99,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -400,7 +391,7 @@
           "id": "al-s-cheese-fries",
           "name": "Al's Cheese Fries",
           "desc": "",
-          "price": 9.99,
+          "price": 8.99,
           "image": "https://d1w7312wesee68.cloudfront.net/ieJ_Suz9bvx4hEtR_Aayx5gK2mgEmzc7Jq9e3wDa5mo/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/9761406f-4645-49b6-89c3-d5dfa691a772.png",
           "featured": false,
           "soldOut": false,
@@ -411,7 +402,7 @@
           "id": "loaded-sriracha-fries",
           "name": "Loaded Sriracha Fries",
           "desc": "",
-          "price": 14.99,
+          "price": 12.99,
           "image": "https://d1w7312wesee68.cloudfront.net/6M-ToqDcQsZIk8e8Pczc2zyZ0gUdBKq0zJLnoICNXK8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cdbe0f7e-261a-4054-a77f-3ec2f10258a2.png",
           "featured": false,
           "soldOut": false,
@@ -422,7 +413,7 @@
           "id": "loaded-sriracha-tater-tots",
           "name": "Loaded Sriracha Tater Tots",
           "desc": "",
-          "price": 15.99,
+          "price": 12.99,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -433,7 +424,7 @@
           "id": "large-french-fries",
           "name": "Large French Fries",
           "desc": "",
-          "price": 6.99,
+          "price": 5.99,
           "image": "",
           "featured": true,
           "soldOut": false,
@@ -444,7 +435,7 @@
           "id": "sweet-potato-fries",
           "name": "Sweet Potato Fries",
           "desc": "",
-          "price": 6.99,
+          "price": 6.49,
           "image": "https://d1w7312wesee68.cloudfront.net/iaQWbbuynRtbI968uNFGaaOVf2PkblcdamqwwrMLSlA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/859811d0-5e65-4e4e-9c57-8293eb9535df.png",
           "featured": false,
           "soldOut": false,
@@ -455,7 +446,7 @@
           "id": "tater-tots",
           "name": "Tater Tots",
           "desc": "",
-          "price": 7.99,
+          "price": 6.49,
           "image": "https://d1w7312wesee68.cloudfront.net/ZcPiOGWq0lVZ_zics1TdleAbCoFhqmqzOjRgKbj2gCU/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/2b7d6ca4-9b3a-46ed-afb2-84d3ff059a91.png",
           "featured": false,
           "soldOut": false,
@@ -474,30 +465,10 @@
           "sizes": []
         },
         {
-          "id": "pizza-puff-with-fries",
-          "name": "Pizza Puff with Fries",
-          "desc": "A Chicago classic, served with fries.",
-          "price": 13.99,
-          "image": "",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Filling",
-          "sizes": [
-            {
-              "label": "Beef",
-              "price": 13.99
-            },
-            {
-              "label": "Spinach",
-              "price": 13.99
-            }
-          ]
-        },
-        {
           "id": "mac-cheese-bites-5",
           "name": "Mac & Cheese Bites (5)",
           "desc": "",
-          "price": 9.99,
+          "price": 8.99,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -505,19 +476,19 @@
           "sizes": [
             {
               "label": "Plain",
-              "price": 9.99
+              "price": 8.99
             },
             {
               "label": "Buffalo",
-              "price": 10.99
+              "price": 9.99
             }
           ]
         },
         {
           "id": "jalape-o-poppers-cream-cheese-6",
-          "name": "Jalapeño Poppers / Cream Cheese (6)",
+          "name": "Jalapeño Poppers / Cream Cheese (5)",
           "desc": "",
-          "price": 9.99,
+          "price": 8.99,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -535,7 +506,7 @@
           "id": "rat-pack-platter",
           "name": "Rat Pack Platter",
           "desc": "",
-          "price": 49.99,
+          "price": 46.99,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -546,7 +517,7 @@
           "id": "soprano-s-boneless-wings-platter",
           "name": "Soprano's Boneless Wings Platter",
           "desc": "",
-          "price": 52.99,
+          "price": 33.99,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -575,7 +546,7 @@
           "id": "breaded-chicken-sandwich",
           "name": "Breaded Chicken Sandwich",
           "desc": "",
-          "price": 13.99,
+          "price": 14.99,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -604,7 +575,7 @@
           "id": "bugsy-burger",
           "name": "Bugsy Burger",
           "desc": "",
-          "price": 13.99,
+          "price": 14.99,
           "image": "https://d1w7312wesee68.cloudfront.net/Gx0tLWdm-YLezSnQCKmzI4KNthbiWBPo2OaIyv6VvI8/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/31cec222-b45c-4196-b9b4-50d969884477.png",
           "featured": false,
           "soldOut": false,
@@ -615,7 +586,7 @@
           "id": "paulie-s-philly-cheese-steak",
           "name": "Paulie's Philly Cheese Steak",
           "desc": "",
-          "price": 14.99,
+          "price": 15.99,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -626,7 +597,7 @@
           "id": "smash-burger",
           "name": "Smash Burger",
           "desc": "",
-          "price": 13.99,
+          "price": 14.99,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -666,17 +637,6 @@
           "desc": "",
           "price": 5.99,
           "image": "https://d1w7312wesee68.cloudfront.net/Zcr4CTtBYfwqS3KvYXTlAl9zvlollXDH53NpeLjY1e4/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b2d40a31-c98a-4d8e-9b8a-66bc9b3cfdd4.png",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        },
-        {
-          "id": "caramel-cannoli",
-          "name": "Caramel Cannoli",
-          "desc": "",
-          "price": 6.99,
-          "image": "",
           "featured": false,
           "soldOut": false,
           "sizeLabel": "Size",
@@ -759,26 +719,6 @@
               "dips": 1
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "bears-game-special",
-      "name": "Bears Game Special",
-      "note": "",
-      "items": [
-        {
-          "id": "bears-game-special",
-          "name": "Bears Game Special",
-          "desc": "40 wings, 8 dips (ranch or blue cheese), and a half tray of fries.",
-          "price": 54.99,
-          "image": "",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": [],
-          "sauces": 4,
-          "dips": 8
         }
       ]
     }
