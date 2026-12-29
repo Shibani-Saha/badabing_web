@@ -127,8 +127,14 @@
           "sizeLabel": "How many?",
           "sizes": [
             {
-              "label": "6 pieces",
+              "label": "6 pc Regular",
               "price": 11.99,
+              "sauces": 1,
+              "dips": 1
+            },
+            {
+              "label": "6 pc Halal",
+              "price": 14.99,
               "sauces": 1,
               "dips": 1
             },
@@ -318,7 +324,7 @@
           "id": "boneless-extra-dip",
           "name": "Extra Dipping Sauce",
           "desc": "",
-          "price": 0.5,
+          "price": 1.5,
           "image": "",
           "featured": false,
           "soldOut": false,
@@ -667,7 +673,7 @@
           "price": 10.99,
           "image": "https://d1w7312wesee68.cloudfront.net/Tpo3RwKM57pscLww8jMwmKqHNDa8CqXad-hqcg2yFsg/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/432dd32f-4581-4740-ad43-abf2d886237b.jpg",
           "featured": false,
-          "soldOut": true,
+          "soldOut": false,
           "sizeLabel": "Style",
           "sizes": [
             {
@@ -697,7 +703,7 @@
           "price": 13.99,
           "image": "https://d1w7312wesee68.cloudfront.net/ZcWOkKrDDy2bhfX03KIKa07CGWdYUAAgyGF1AuZ33RA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/30c608af-42b0-4b32-9485-9a320a0ffdcb.jpg",
           "featured": false,
-          "soldOut": true,
+          "soldOut": false,
           "sizeLabel": "Style",
           "sizes": [
             {
