@@ -174,7 +174,7 @@ const TABS={
         <div class="row">${txt(P+".name","Item name")}${(it.sizes&&it.sizes.length)?`<label class="f">Price<input disabled value="Set by sizes below"></label>`:num(P+".price","Price ($)")}</div>
         ${area(P+".desc","Description",2)}
         ${imgF(P+".image","Photo")}
-        <div style="display:flex;gap:1.5rem;flex-wrap:wrap">${chk(P+".soldOut","Out of stock")}${chk(P+".featured","Show in Fan Favorites")}</div>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap">${chk(P+".soldOut","Out of stock")}${chk(P+".hidden","Hide from website")}${chk(P+".featured","Show in Fan Favorites")}</div>
         <div class="sizes"><label class="f">Size / option choices <span class="hint">e.g. 6 pieces, 12 pieces… The site shows "from" the lowest price.</span></label>
           ${(it.sizes&&it.sizes.length)?txt(P+".sizeLabel","Choice heading shown to customers"):""}
           ${(it.sizes&&it.sizes.length)?`<div class="szh"><span>Label</span><span>Price $</span><span>Sauces</span><span>Dips</span><span></span></div>`:""}
