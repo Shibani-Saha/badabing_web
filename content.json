@@ -740,7 +740,7 @@
           "name": "Cannoli Chocolate Chip Cream",
           "desc": "",
           "price": 5.99,
-          "image": "images/oreo-cannoli.jpg",
+          "image": "images/cannoli.jpg",
           "featured": false,
           "soldOut": false,
           "sizeLabel": "Size",
