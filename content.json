@@ -217,7 +217,7 @@
           "id": "wings",
           "name": "Bone-In Wings",
           "desc": "Classic crispy bone-in wings, tossed in your choice of sauce. Pick 6 up to 50.",
-          "price": 11.99,
+          "price": 12.99,
           "image": "images/wings-12.jpg",
           "featured": true,
           "soldOut": false,
@@ -225,43 +225,43 @@
           "sizes": [
             {
               "label": "6 pc Regular",
-              "price": 11.99,
+              "price": 12.99,
               "sauces": 1,
               "dips": 1
             },
             {
               "label": "6 pc Halal",
-              "price": 14.99,
+              "price": 15.99,
               "sauces": 1,
               "dips": 1
             },
             {
               "label": "12 pieces",
-              "price": 18.99,
+              "price": 21.99,
               "sauces": 2,
               "dips": 2
             },
             {
               "label": "18 pieces",
-              "price": 25.99,
+              "price": 29.99,
               "sauces": 3,
               "dips": 3
             },
             {
               "label": "24 pieces",
-              "price": 33.99,
+              "price": 39.99,
               "sauces": 4,
               "dips": 4
             },
             {
               "label": "36 pieces",
-              "price": 48.99,
+              "price": 49.99,
               "sauces": 4,
               "dips": 6
             },
             {
               "label": "50 pieces (6 dips, 5 flavors)",
-              "price": 59.99,
+              "price": 69.99,
               "sauces": 5,
               "dips": 6
             }
@@ -271,7 +271,7 @@
           "id": "boneless",
           "name": "Boneless Wings",
           "desc": "All-white-meat boneless bites, tossed in your favorite sauce. Pick 6 up to 50.",
-          "price": 9.99,
+          "price": 11.99,
           "image": "images/boneless-wings.jpg",
           "featured": true,
           "soldOut": false,
@@ -279,27 +279,27 @@
           "sizes": [
             {
               "label": "6 pieces",
-              "price": 9.99
+              "price": 11.99
             },
             {
               "label": "12 pieces",
-              "price": 14.99
+              "price": 20.99
             },
             {
               "label": "18 pieces",
-              "price": 19.99
+              "price": 27.99
             },
             {
               "label": "24 pieces",
-              "price": 24.99
+              "price": 37.99
             },
             {
               "label": "36 pieces",
-              "price": 35.99
+              "price": 47.99
             },
             {
               "label": "50 pieces (6 dips, 5 flavors)",
-              "price": 48.99
+              "price": 67.99
             }
           ]
         },
@@ -307,7 +307,7 @@
           "id": "cauli",
           "name": "Cauliflower Wings",
           "desc": "Crispy battered cauliflower, sauced just like our wings. Pick 6 up to 50.",
-          "price": 8.99,
+          "price": 11.99,
           "image": "images/cauliflower-wings.jpg",
           "featured": false,
           "soldOut": false,
@@ -315,27 +315,27 @@
           "sizes": [
             {
               "label": "6 pieces",
-              "price": 8.99
-            },
-            {
-              "label": "12 pieces",
               "price": 11.99
             },
             {
+              "label": "12 pieces",
+              "price": 16.99
+            },
+            {
               "label": "18 pieces",
-              "price": 14.99
+              "price": 22.99
             },
             {
               "label": "24 pieces",
-              "price": 17.99
+              "price": 29.99
             },
             {
               "label": "36 pieces",
-              "price": 23.99
+              "price": 37.99
             },
             {
               "label": "50 pieces (6 dips, 5 flavors)",
-              "price": 34.99
+              "price": 52.99
             }
           ]
         },
