@@ -342,20 +342,24 @@
         {
           "id": "wings-flats-drums",
           "name": "All Flats or All Drums",
-          "desc": "Make it all flats or all drums — note which in the instructions.",
-          "price": 5,
+          "desc": "Bone-in wings only. 6 pc +$1.99, 12 pc +$3.49, 18 pc +$4.99.",
+          "price": 1.99,
           "image": "",
           "featured": false,
           "soldOut": false,
-          "sizeLabel": "Choose",
+          "sizeLabel": "Wing order size",
           "sizes": [
             {
-              "label": "All Flats",
-              "price": 5
+              "label": "6 pieces",
+              "price": 1.99
             },
             {
-              "label": "All Drums",
-              "price": 5
+              "label": "12 pieces",
+              "price": 3.49
+            },
+            {
+              "label": "18 pieces",
+              "price": 4.99
             }
           ]
         },
