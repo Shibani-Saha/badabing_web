@@ -16,32 +16,28 @@
     "checkoutEndpoint": "",
     "currency": "USD",
     "flavors": [
-      "Gambino Buffalo Sauce",
-      "Barbeque",
-      "Honey Barbeque",
-      "Nashville",
-      "Teriyaki",
-      "Henny Wings Infused Barbeque",
-      "Al's Capone Sauce",
-      "Lombardo Mango Habanero",
-      "Dillinger's Garlic Parmesan",
-      "Godfather's Sweet n Spicy",
-      "Costello Korean Sauce",
       "Plain",
-      "Honey Garlic",
+      "Al Capone",
       "R.I.P.",
-      "Jerk Sauce Hot",
-      "Garlic Buffalo",
-      "Jack Daniel",
-      "St. Valentine",
+      "Lombardo Mango Habanero",
+      "Nashville Hot",
+      "Jamaican Jerk Hot",
       "Baby Face Nelson",
+      "Costello Korean",
+      "Godfather's Sweet n' Spicy",
+      "St. Valentine",
+      "Garlic Buffalo",
+      "Gambino's Buffalo",
+      "Calabrese Honey Garlic",
+      "Dillinger's Garlic Parmesan",
+      "Infused Henny BBQ",
       "Cosa Nostra Apple BBQ",
-      "La Fany",
-      "Raspberry Chipotle BBQ",
-      "Lemon Pepper Rub",
-      "Jerk Mild Rub",
-      "Jerk Hot Rub",
-      "Apple Dry Rub"
+      "Jack Daniels",
+      "BBQ",
+      "Lemon Pepper Dry Rub",
+      "Sicilian Apple Rub",
+      "Jamaican Jerk Mild Rub",
+      "Teriyaki"
     ],
     "dips": [
       "Ranch",
@@ -49,6 +45,16 @@
       "Blue Cheese",
       "Bing Secret Sauce",
       "Honey Mustard"
+    ],
+    "topPicks": [
+      "wings",
+      "boneless",
+      "loaded-sriracha-fries",
+      "bugsy-burger",
+      "luciano-fried-pickles",
+      "cannoli-chocolate-chip-cream",
+      "6pc-lunch-combo",
+      "uncle-junior-chicken-cheesesteak"
     ]
   },
   "hero": [
@@ -112,6 +118,97 @@
   },
   "menu": [
     {
+      "id": "combos-specials",
+      "name": "Combos & Specials",
+      "note": "",
+      "items": [
+        {
+          "id": "6pc-lunch-combo",
+          "name": "6 pc Wing Combo",
+          "desc": "Includes fries, 1 sauce, 1 dip, and a drink (no refills).",
+          "price": 10.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/Tpo3RwKM57pscLww8jMwmKqHNDa8CqXad-hqcg2yFsg/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/432dd32f-4581-4740-ad43-abf2d886237b.jpg",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Style",
+          "sizes": [
+            {
+              "label": "Bone-In",
+              "price": 14.99,
+              "sauces": 1,
+              "dips": 1
+            },
+            {
+              "label": "Boneless",
+              "price": 10.99,
+              "sauces": 1,
+              "dips": 1
+            },
+            {
+              "label": "Mix & Match",
+              "price": 14.99,
+              "sauces": 1,
+              "dips": 1
+            }
+          ]
+        },
+        {
+          "id": "10pc-lunch-combo",
+          "name": "10 pc Wing Combo",
+          "desc": "Includes fries, 1 sauce, 1 dip, and a drink (no refills).",
+          "price": 13.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/ZcWOkKrDDy2bhfX03KIKa07CGWdYUAAgyGF1AuZ33RA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/30c608af-42b0-4b32-9485-9a320a0ffdcb.jpg",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Style",
+          "sizes": [
+            {
+              "label": "Bone-In",
+              "price": 16.99,
+              "sauces": 1,
+              "dips": 1
+            },
+            {
+              "label": "Boneless",
+              "price": 13.99,
+              "sauces": 1,
+              "dips": 1
+            },
+            {
+              "label": "Mix & Match",
+              "price": 16.99,
+              "sauces": 1,
+              "dips": 1
+            }
+          ]
+        },
+        {
+          "id": "mafia-6",
+          "name": "2hr Mafia Special: 6 Wings, Fries & Drink",
+          "desc": "Wednesday to Friday, 3 to 5 PM.",
+          "price": 12.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": [],
+          "tag": "3–5 PM"
+        },
+        {
+          "id": "mafia-12",
+          "name": "2hr Mafia Special: 12 Wings, Fries & Drink",
+          "desc": "Wednesday to Friday, 3 to 5 PM.",
+          "price": 14.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": [],
+          "tag": "3–5 PM"
+        }
+      ]
+    },
+    {
       "id": "wings",
       "name": "Wings",
       "note": "",
@@ -171,54 +268,41 @@
           ]
         },
         {
-          "id": "wings-flats-drums",
-          "name": "All Flats or All Drums",
-          "desc": "Make it all flats or all drums — note which in the instructions.",
-          "price": 5,
-          "image": "",
-          "featured": false,
+          "id": "boneless",
+          "name": "Boneless Wings",
+          "desc": "All-white-meat boneless bites, tossed in your favorite sauce. Pick 6 up to 50.",
+          "price": 9.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/b4-SBiraFCT23irBBwrtugWzU9RRWTgQYQkxWNygcNI/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/593d6416-5727-4fa6-9f11-bd02fa281f68.png",
+          "featured": true,
           "soldOut": false,
-          "sizeLabel": "Choose",
+          "sizeLabel": "How many?",
           "sizes": [
             {
-              "label": "All Flats",
-              "price": 5
+              "label": "6 pieces",
+              "price": 9.99
             },
             {
-              "label": "All Drums",
-              "price": 5
+              "label": "12 pieces",
+              "price": 14.99
+            },
+            {
+              "label": "18 pieces",
+              "price": 19.99
+            },
+            {
+              "label": "24 pieces",
+              "price": 24.99
+            },
+            {
+              "label": "36 pieces",
+              "price": 35.99
+            },
+            {
+              "label": "50 pieces (6 dips, 5 flavors)",
+              "price": 48.99
             }
           ]
         },
-        {
-          "id": "wings-extra-dip",
-          "name": "Extra Dipping Sauce",
-          "desc": "",
-          "price": 1.5,
-          "image": "",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        },
-        {
-          "id": "wings-celery",
-          "name": "Celery & Carrots",
-          "desc": "",
-          "price": 1.99,
-          "image": "",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        }
-      ]
-    },
-    {
-      "id": "cauliflower-wings",
-      "name": "Cauliflower Wings",
-      "note": "",
-      "items": [
         {
           "id": "cauli",
           "name": "Cauliflower Wings",
@@ -256,83 +340,27 @@
           ]
         },
         {
-          "id": "cauli-extra-dip",
-          "name": "Extra Dipping Sauce",
-          "desc": "",
-          "price": 1.5,
+          "id": "wings-flats-drums",
+          "name": "All Flats or All Drums",
+          "desc": "Make it all flats or all drums — note which in the instructions.",
+          "price": 5,
           "image": "",
           "featured": false,
           "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        },
-        {
-          "id": "cauli-celery",
-          "name": "Celery & Carrots",
-          "desc": "",
-          "price": 1.99,
-          "image": "",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        }
-      ]
-    },
-    {
-      "id": "boneless-wings",
-      "name": "Boneless Wings",
-      "note": "",
-      "items": [
-        {
-          "id": "boneless",
-          "name": "Boneless Wings",
-          "desc": "All-white-meat boneless bites, tossed in your favorite sauce. Pick 6 up to 50.",
-          "price": 9.99,
-          "image": "https://d1w7312wesee68.cloudfront.net/b4-SBiraFCT23irBBwrtugWzU9RRWTgQYQkxWNygcNI/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/593d6416-5727-4fa6-9f11-bd02fa281f68.png",
-          "featured": true,
-          "soldOut": false,
-          "sizeLabel": "How many?",
+          "sizeLabel": "Choose",
           "sizes": [
             {
-              "label": "6 pieces",
-              "price": 9.99
+              "label": "All Flats",
+              "price": 5
             },
             {
-              "label": "12 pieces",
-              "price": 14.99
-            },
-            {
-              "label": "18 pieces",
-              "price": 19.99
-            },
-            {
-              "label": "24 pieces",
-              "price": 24.99
-            },
-            {
-              "label": "36 pieces",
-              "price": 35.99
-            },
-            {
-              "label": "50 pieces (6 dips, 5 flavors)",
-              "price": 48.99
+              "label": "All Drums",
+              "price": 5
             }
           ]
         },
         {
-          "id": "boneless-extra-dip",
-          "name": "Extra Dipping Sauce",
-          "desc": "",
-          "price": 1.5,
-          "image": "",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        },
-        {
-          "id": "boneless-celery",
+          "id": "wings-celery",
           "name": "Celery & Carrots",
           "desc": "",
           "price": 1.99,
@@ -346,7 +374,7 @@
     },
     {
       "id": "appetizers",
-      "name": "Appetizers",
+      "name": "Apps & Sides",
       "note": "",
       "items": [
         {
@@ -438,6 +466,17 @@
           "sizes": []
         },
         {
+          "id": "regular-fries",
+          "name": "Regular Fries",
+          "desc": "",
+          "price": 2.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
           "id": "sweet-potato-fries",
           "name": "Sweet Potato Fries",
           "desc": "",
@@ -504,77 +543,27 @@
       ]
     },
     {
-      "id": "platters",
-      "name": "Platters",
-      "note": "",
+      "id": "sauces-dips",
+      "name": "Sauces & Dips",
+      "note": "Pick your sauces and dips when you order your wings.",
       "items": [
         {
-          "id": "rat-pack-platter",
-          "name": "Rat Pack Platter",
+          "id": "wings-extra-dip",
+          "name": "Extra Dipping Sauce",
           "desc": "",
-          "price": 46.99,
-          "image": "",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        },
-        {
-          "id": "soprano-s-boneless-wings-platter",
-          "name": "Soprano's Boneless Wings Platter",
-          "desc": "",
-          "price": 33.99,
+          "price": 1.5,
           "image": "",
           "featured": false,
           "soldOut": false,
           "sizeLabel": "Size",
           "sizes": []
         }
-      ]
-    },
-    {
-      "id": "chicken-sandwiches",
-      "name": "Chicken Sandwiches",
-      "note": "",
-      "items": [
-        {
-          "id": "the-don",
-          "name": "The Don",
-          "desc": "",
-          "price": 14.99,
-          "image": "",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        },
-        {
-          "id": "breaded-chicken-sandwich",
-          "name": "Breaded Chicken Sandwich",
-          "desc": "",
-          "price": 14.99,
-          "image": "",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        },
-        {
-          "id": "uncle-junior-chicken-cheesesteak",
-          "name": "Uncle Junior Chicken Cheesesteak",
-          "desc": "",
-          "price": 14.99,
-          "image": "https://d1w7312wesee68.cloudfront.net/fqhMFfXQbKuXuSVYXxgopMwmu9yDd_Kvg7ITeqp969A/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cbdb2b0b-8bbb-4ba5-bc59-3f1613fb2edd.png",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Size",
-          "sizes": []
-        }
-      ]
+      ],
+      "showSauces": true
     },
     {
       "id": "burger-sandwiches",
-      "name": "Burger Sandwiches",
+      "name": "Burgers",
       "note": "",
       "items": [
         {
@@ -633,8 +622,117 @@
       ]
     },
     {
+      "id": "chicken-sandwiches",
+      "name": "Chicken Sandwiches",
+      "note": "",
+      "items": [
+        {
+          "id": "the-don",
+          "name": "The Don",
+          "desc": "",
+          "price": 14.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "breaded-chicken-sandwich",
+          "name": "Breaded Chicken Sandwich",
+          "desc": "",
+          "price": 14.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "uncle-junior-chicken-cheesesteak",
+          "name": "Uncle Junior Chicken Cheesesteak",
+          "desc": "",
+          "price": 14.99,
+          "image": "https://d1w7312wesee68.cloudfront.net/fqhMFfXQbKuXuSVYXxgopMwmu9yDd_Kvg7ITeqp969A/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/cbdb2b0b-8bbb-4ba5-bc59-3f1613fb2edd.png",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "id": "platters",
+      "name": "Party Platters",
+      "note": "",
+      "items": [
+        {
+          "id": "rat-pack-platter",
+          "name": "Rat Pack Platter",
+          "desc": "",
+          "price": 46.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "soprano-s-boneless-wings-platter",
+          "name": "Soprano's Boneless Wings Platter",
+          "desc": "",
+          "price": 33.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "note": "",
+      "items": [
+        {
+          "id": "fountain-soda",
+          "name": "Fountain Soda (20 oz)",
+          "desc": "",
+          "price": 2.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "desc": "",
+          "price": 1.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "drink-refill",
+          "name": "Drink Refill",
+          "desc": "",
+          "price": 0.99,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
+        }
+      ]
+    },
+    {
       "id": "dessert",
-      "name": "Dessert",
+      "name": "Desserts",
       "note": "",
       "items": [
         {
@@ -658,73 +756,28 @@
           "soldOut": false,
           "sizeLabel": "Size",
           "sizes": []
-        }
-      ]
-    },
-    {
-      "id": "lunch-special",
-      "name": "Lunch Special",
-      "note": "NEW — each combo includes fries, 1 sauce, 1 dip, and a drink (no refills).",
-      "items": [
-        {
-          "id": "6pc-lunch-combo",
-          "name": "6PC Lunch Combo",
-          "desc": "Includes fries, 1 sauce, 1 dip, and a drink (no refills).",
-          "price": 10.99,
-          "image": "https://d1w7312wesee68.cloudfront.net/Tpo3RwKM57pscLww8jMwmKqHNDa8CqXad-hqcg2yFsg/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/432dd32f-4581-4740-ad43-abf2d886237b.jpg",
-          "featured": false,
-          "soldOut": false,
-          "sizeLabel": "Style",
-          "sizes": [
-            {
-              "label": "Bone-In",
-              "price": 14.99,
-              "sauces": 1,
-              "dips": 1
-            },
-            {
-              "label": "Boneless",
-              "price": 10.99,
-              "sauces": 1,
-              "dips": 1
-            },
-            {
-              "label": "Mix & Match",
-              "price": 14.99,
-              "sauces": 1,
-              "dips": 1
-            }
-          ]
         },
         {
-          "id": "10pc-lunch-combo",
-          "name": "10PC Lunch Combo",
-          "desc": "Includes fries, 1 sauce, 1 dip, and a drink (no refills).",
-          "price": 13.99,
-          "image": "https://d1w7312wesee68.cloudfront.net/ZcWOkKrDDy2bhfX03KIKa07CGWdYUAAgyGF1AuZ33RA/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/30c608af-42b0-4b32-9485-9a320a0ffdcb.jpg",
+          "id": "cookies",
+          "name": "Homemade Chocolate Chip Cookies",
+          "desc": "",
+          "price": 2.99,
+          "image": "",
           "featured": false,
           "soldOut": false,
-          "sizeLabel": "Style",
-          "sizes": [
-            {
-              "label": "Bone-In",
-              "price": 16.99,
-              "sauces": 1,
-              "dips": 1
-            },
-            {
-              "label": "Boneless",
-              "price": 13.99,
-              "sauces": 1,
-              "dips": 1
-            },
-            {
-              "label": "Mix & Match",
-              "price": 16.99,
-              "sauces": 1,
-              "dips": 1
-            }
-          ]
+          "sizeLabel": "Size",
+          "sizes": []
+        },
+        {
+          "id": "italian-ice",
+          "name": "Italian Ice Scoop",
+          "desc": "Watermelon, strawberry mango or lemon.",
+          "price": 2.89,
+          "image": "",
+          "featured": false,
+          "soldOut": false,
+          "sizeLabel": "Size",
+          "sizes": []
         }
       ]
     }
