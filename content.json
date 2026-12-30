@@ -740,7 +740,7 @@
           "name": "Cannoli Chocolate Chip Cream",
           "desc": "",
           "price": 5.99,
-          "image": "https://d1w7312wesee68.cloudfront.net/Zcr4CTtBYfwqS3KvYXTlAl9zvlollXDH53NpeLjY1e4/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/f65c69f4-7814-465b-b332-d9f4179fb882/MenuItem/b2d40a31-c98a-4d8e-9b8a-66bc9b3cfdd4.png",
+          "image": "images/oreo-cannoli.jpg",
           "featured": false,
           "soldOut": false,
           "sizeLabel": "Size",
