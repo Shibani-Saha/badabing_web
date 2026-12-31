@@ -430,7 +430,7 @@ const OE=`onerror="this.onerror=null;this.src=bbFallback(this.alt)"`;
 let mode="pickup";
 const ORDER_URL="https://badabingwingszone.local.site/s/order";
 /* Pickup and delivery hours set in Square, Chicago time, in minutes. Sunday is 0. */
-const OPEN_HOURS={0:[705,1215],3:[705,1215],4:[705,1215],5:[705,1275],6:[705,1275]};
+const OPEN_HOURS={0:[675,1215],3:[705,1215],4:[705,1215],5:[705,1275],6:[705,1275]};
 function isOpenNow(d=new Date()){const p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(x=>p[x.type]=x.value);const h=OPEN_HOURS[["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday)],m=+p.hour*60+ +p.minute;return !!h&&m>=h[0]&&m<h[1]}
 /* Holiday closure from content.json settings.closure. Applies only from "from" through "to" (Chicago dates), then turns itself off. */
 function closure(){const c=C.settings.closure,d=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return c&&d>=c.from&&d<=c.to?c:null}
