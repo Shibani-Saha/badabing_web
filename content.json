@@ -819,23 +819,23 @@
       },
       {
         "day": "Wednesday",
-        "time": "From 11:30 AM"
+        "time": "11:30 AM – 8:30 PM"
       },
       {
         "day": "Thursday",
-        "time": "From 11:30 AM"
+        "time": "11:30 AM – 8:30 PM"
       },
       {
         "day": "Friday",
-        "time": "From 11:30 AM"
+        "time": "11:30 AM – 9:30 PM"
       },
       {
         "day": "Saturday",
-        "time": "From 11:30 AM"
+        "time": "11:30 AM – 9:30 PM"
       },
       {
         "day": "Sunday",
-        "time": "From 11:30 AM"
+        "time": "11:00 AM – 8:30 PM"
       }
     ]
   },
