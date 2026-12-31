@@ -6,6 +6,16 @@
     "logo": "images/logo.png",
     "announcement": "🔥 BEST CHICKEN WINGS IN TOWN! Order online for pickup or delivery.",
     "orderNotice": "Only accepting scheduled orders",
+    "closure": {
+      "from": "2026-12-31",
+      "to": "2027-01-01",
+      "announcement": "🎉 CLOSED Thursday, Dec 31 and Friday, Jan 1 for New Year. See you Saturday, Jan 2!",
+      "notice": "Closed Dec 31 and Jan 1 for New Year",
+      "days": {
+        "Thursday": "Closed for New Year",
+        "Friday": "Closed for New Year"
+      }
+    },
     "orderingEnabled": true,
     "scheduledOnly": true,
     "pickupEnabled": true,
